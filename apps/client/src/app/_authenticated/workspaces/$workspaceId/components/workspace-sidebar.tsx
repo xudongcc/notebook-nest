@@ -1,4 +1,4 @@
-import { Settings, User, Users } from "lucide-react";
+import { Book, Settings, User, Users } from "lucide-react";
 
 import { linkOptions, useParams } from "@tanstack/react-router";
 import { t } from "i18next";
@@ -41,6 +41,19 @@ export const WorkspaceSidebar: FC<ComponentProps<typeof Sidebar>> = ({
     title: string;
     items: Array<SidebarItem>;
   }> = [
+    {
+      title: "Notebooks",
+      items: [
+        {
+          title: "All Notebooks",
+          icon: Book,
+          link: linkOptions({
+            to: "/workspaces/$workspaceId/notebooks",
+            params: { workspaceId },
+          }),
+        },
+      ],
+    },
     {
       title: t("sidebar:navigation.settings"),
       items: [

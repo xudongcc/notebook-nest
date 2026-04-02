@@ -20,6 +20,7 @@ import { Route as AuthenticatedWorkspacesWorkspaceIdPageRouteImport } from './ap
 import { Route as AuthenticatedWorkspacesWorkspaceIdMembersLayoutRouteImport } from './app/_authenticated/workspaces/$workspaceId/members/layout'
 import { Route as AuthenticatedWorkspacesWorkspaceIdMemberGroupsLayoutRouteImport } from './app/_authenticated/workspaces/$workspaceId/member-groups/layout'
 import { Route as AuthenticatedWorkspacesWorkspaceIdSettingsPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/settings/page'
+import { Route as AuthenticatedWorkspacesWorkspaceIdNotebooksPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/notebooks/page'
 import { Route as AuthenticatedWorkspacesWorkspaceIdMembersPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/members/page'
 import { Route as AuthenticatedWorkspacesWorkspaceIdMemberGroupsPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/member-groups/page'
 import { Route as AuthenticatedWorkspacesWorkspaceIdMembersMemberIdPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/members/$memberId/page'
@@ -87,6 +88,12 @@ const AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute =
     path: '/settings/',
     getParentRoute: () => AuthenticatedWorkspacesWorkspaceIdLayoutRoute,
   } as any)
+const AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute =
+  AuthenticatedWorkspacesWorkspaceIdNotebooksPageRouteImport.update({
+    id: '/notebooks/',
+    path: '/notebooks/',
+    getParentRoute: () => AuthenticatedWorkspacesWorkspaceIdLayoutRoute,
+  } as any)
 const AuthenticatedWorkspacesWorkspaceIdMembersPageRoute =
   AuthenticatedWorkspacesWorkspaceIdMembersPageRouteImport.update({
     id: '/',
@@ -135,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/workspaces/create': typeof AuthenticatedWorkspacesCreatePageRoute
   '/workspaces/$workspaceId/member-groups/': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsPageRoute
   '/workspaces/$workspaceId/members/': typeof AuthenticatedWorkspacesWorkspaceIdMembersPageRoute
+  '/workspaces/$workspaceId/notebooks': typeof AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute
   '/workspaces/$workspaceId/settings': typeof AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute
   '/workspaces/$workspaceId/member-groups/$memberGroupId': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsMemberGroupIdPageRoute
   '/workspaces/$workspaceId/member-groups/create': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsCreatePageRoute
@@ -149,6 +157,7 @@ export interface FileRoutesByTo {
   '/workspaces/create': typeof AuthenticatedWorkspacesCreatePageRoute
   '/workspaces/$workspaceId/member-groups': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsPageRoute
   '/workspaces/$workspaceId/members': typeof AuthenticatedWorkspacesWorkspaceIdMembersPageRoute
+  '/workspaces/$workspaceId/notebooks': typeof AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute
   '/workspaces/$workspaceId/settings': typeof AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute
   '/workspaces/$workspaceId/member-groups/$memberGroupId': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsMemberGroupIdPageRoute
   '/workspaces/$workspaceId/member-groups/create': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsCreatePageRoute
@@ -168,6 +177,7 @@ export interface FileRoutesById {
   '/_authenticated/workspaces/create/': typeof AuthenticatedWorkspacesCreatePageRoute
   '/_authenticated/workspaces/$workspaceId/member-groups/': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsPageRoute
   '/_authenticated/workspaces/$workspaceId/members/': typeof AuthenticatedWorkspacesWorkspaceIdMembersPageRoute
+  '/_authenticated/workspaces/$workspaceId/notebooks/': typeof AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute
   '/_authenticated/workspaces/$workspaceId/settings/': typeof AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute
   '/_authenticated/workspaces/$workspaceId/member-groups/$memberGroupId/': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsMemberGroupIdPageRoute
   '/_authenticated/workspaces/$workspaceId/member-groups/create/': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsCreatePageRoute
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/workspaces/create'
     | '/workspaces/$workspaceId/member-groups/'
     | '/workspaces/$workspaceId/members/'
+    | '/workspaces/$workspaceId/notebooks'
     | '/workspaces/$workspaceId/settings'
     | '/workspaces/$workspaceId/member-groups/$memberGroupId'
     | '/workspaces/$workspaceId/member-groups/create'
@@ -201,6 +212,7 @@ export interface FileRouteTypes {
     | '/workspaces/create'
     | '/workspaces/$workspaceId/member-groups'
     | '/workspaces/$workspaceId/members'
+    | '/workspaces/$workspaceId/notebooks'
     | '/workspaces/$workspaceId/settings'
     | '/workspaces/$workspaceId/member-groups/$memberGroupId'
     | '/workspaces/$workspaceId/member-groups/create'
@@ -219,6 +231,7 @@ export interface FileRouteTypes {
     | '/_authenticated/workspaces/create/'
     | '/_authenticated/workspaces/$workspaceId/member-groups/'
     | '/_authenticated/workspaces/$workspaceId/members/'
+    | '/_authenticated/workspaces/$workspaceId/notebooks/'
     | '/_authenticated/workspaces/$workspaceId/settings/'
     | '/_authenticated/workspaces/$workspaceId/member-groups/$memberGroupId/'
     | '/_authenticated/workspaces/$workspaceId/member-groups/create/'
@@ -310,6 +323,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWorkspacesWorkspaceIdSettingsPageRouteImport
       parentRoute: typeof AuthenticatedWorkspacesWorkspaceIdLayoutRoute
     }
+    '/_authenticated/workspaces/$workspaceId/notebooks/': {
+      id: '/_authenticated/workspaces/$workspaceId/notebooks/'
+      path: '/notebooks'
+      fullPath: '/workspaces/$workspaceId/notebooks'
+      preLoaderRoute: typeof AuthenticatedWorkspacesWorkspaceIdNotebooksPageRouteImport
+      parentRoute: typeof AuthenticatedWorkspacesWorkspaceIdLayoutRoute
+    }
     '/_authenticated/workspaces/$workspaceId/members/': {
       id: '/_authenticated/workspaces/$workspaceId/members/'
       path: '/'
@@ -391,6 +411,7 @@ interface AuthenticatedWorkspacesWorkspaceIdLayoutRouteChildren {
   AuthenticatedWorkspacesWorkspaceIdMemberGroupsLayoutRoute: typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsLayoutRouteWithChildren
   AuthenticatedWorkspacesWorkspaceIdMembersLayoutRoute: typeof AuthenticatedWorkspacesWorkspaceIdMembersLayoutRouteWithChildren
   AuthenticatedWorkspacesWorkspaceIdPageRoute: typeof AuthenticatedWorkspacesWorkspaceIdPageRoute
+  AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute: typeof AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute
   AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute: typeof AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute
 }
 
@@ -402,6 +423,8 @@ const AuthenticatedWorkspacesWorkspaceIdLayoutRouteChildren: AuthenticatedWorksp
       AuthenticatedWorkspacesWorkspaceIdMembersLayoutRouteWithChildren,
     AuthenticatedWorkspacesWorkspaceIdPageRoute:
       AuthenticatedWorkspacesWorkspaceIdPageRoute,
+    AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute:
+      AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute,
     AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute:
       AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute,
   }

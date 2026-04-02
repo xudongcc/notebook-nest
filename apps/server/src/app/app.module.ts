@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 
+import { ConversationModule } from '@/app/conversation/conversation.module';
+import { NotebookModule } from '@/app/notebook/notebook.module';
 import { UserModule } from '@/app/user/user.module';
 import { WorkspaceModule } from '@/app/workspace/workspace.module';
 import { WorkspaceMemberModule } from '@/app/workspace-member/workspace-member.module';
@@ -15,6 +17,8 @@ import { CommonModule } from '@/common/common.module';
     WorkspaceMemberModule,
     WorkspaceMemberGroupModule,
     WorkspaceMemberGroupMemberModule,
+    NotebookModule,
+    ConversationModule,
   ],
 })
 export class AppModule {}

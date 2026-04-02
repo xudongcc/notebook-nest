@@ -66,6 +66,7 @@
   },
   "devDependencies": {
     "@graphql-codegen/cli": "^6.1.0",
+    "@graphql-codegen/client-preset": "^5.2.4",
     "@graphql-typed-document-node/core": "^3.2.0",
     "@parcel/watcher": "^2.5.1",
     "@tanstack/devtools-vite": "^0.3.12",

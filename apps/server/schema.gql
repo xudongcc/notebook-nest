@@ -15,6 +15,67 @@ input AddWorkspaceMemberInput {
   email: String!
 }
 
+type Conversation {
+  createdAt: DateTime!
+  deletedAt: DateTime
+  id: ID!
+  title: String!
+  updatedAt: DateTime!
+}
+
+type ConversationConnection {
+  """A list of edges."""
+  edges: [ConversationEdge!]!
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+
+  """Identifies the total count of items in the connection."""
+  totalCount: Int!
+}
+
+"""
+An auto-generated type which holds one Conversation and a cursor during pagination.
+"""
+type ConversationEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of ConversationEdge."""
+  node: Conversation!
+}
+
+"""
+A filter for Conversation that accepts MongoDB query syntax.
+Supported fields: title, created_at
+"""
+scalar ConversationFilter
+
+"""Ordering options for conversation connections"""
+input ConversationOrder {
+  """The ordering direction."""
+  direction: OrderDirection!
+
+  """The field to order conversations by."""
+  field: ConversationOrderField!
+}
+
+"""Properties by which conversation connections can be ordered."""
+enum ConversationOrderField {
+  CREATED_AT
+  ID
+}
+
+input CreateConversationInput {
+  notebookId: ID!
+  title: String!
+}
+
+input CreateNotebookInput {
+  description: String
+  title: String!
+}
+
 input CreateWorkspaceInput {
   name: String!
 }
@@ -40,17 +101,75 @@ type Mutation {
   acceptWorkspaceInvite(input: AcceptWorkspaceInviteInput, token: String!): AcceptWorkspaceInviteResult!
   addMembersToWorkspaceMemberGroup(id: ID!, memberIds: [ID!]!): WorkspaceMemberGroup!
   addWorkspaceMember(input: AddWorkspaceMemberInput!): WorkspaceMember!
+  createConversation(input: CreateConversationInput!): Conversation!
+  createNotebook(input: CreateNotebookInput!): Notebook!
   createWorkspace(input: CreateWorkspaceInput!): Workspace!
   createWorkspaceInvite(input: CreateWorkspaceInviteInput!): WorkspaceMember!
   createWorkspaceMemberGroup(input: CreateWorkspaceMemberGroupInput!): WorkspaceMemberGroup!
+  deleteConversation(id: ID!): Conversation!
+  deleteNotebook(id: ID!): Notebook!
   deleteWorkspace: Workspace!
   deleteWorkspaceMemberGroup(id: ID!): WorkspaceMemberGroup!
   removeMembersFromWorkspaceMemberGroup(id: ID!, memberIds: [ID!]!): WorkspaceMemberGroup!
   removeWorkspace: Workspace! @deprecated(reason: "Use deleteWorkspace instead")
   removeWorkspaceMember(id: ID!): WorkspaceMember!
+  updateConversation(id: ID!, input: UpdateConversationInput!): Conversation!
+  updateNotebook(id: ID!, input: UpdateNotebookInput!): Notebook!
   updateWorkspace(input: UpdateWorkspaceInput!): Workspace!
   updateWorkspaceMember(id: ID!, input: UpdateWorkspaceMemberInput!): WorkspaceMember
   updateWorkspaceMemberGroup(id: ID!, input: UpdateWorkspaceMemberGroupInput!): WorkspaceMemberGroup!
+}
+
+type Notebook {
+  createdAt: DateTime!
+  deletedAt: DateTime
+  description: String
+  id: ID!
+  title: String!
+  updatedAt: DateTime!
+}
+
+type NotebookConnection {
+  """A list of edges."""
+  edges: [NotebookEdge!]!
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+
+  """Identifies the total count of items in the connection."""
+  totalCount: Int!
+}
+
+"""
+An auto-generated type which holds one Notebook and a cursor during pagination.
+"""
+type NotebookEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of NotebookEdge."""
+  node: Notebook!
+}
+
+"""
+A filter for Notebook that accepts MongoDB query syntax.
+Supported fields: title, created_at
+"""
+scalar NotebookFilter
+
+"""Ordering options for notebook connections"""
+input NotebookOrder {
+  """The ordering direction."""
+  direction: OrderDirection!
+
+  """The field to order notebooks by."""
+  field: NotebookOrderField!
+}
+
+"""Properties by which notebook connections can be ordered."""
+enum NotebookOrderField {
+  CREATED_AT
+  ID
 }
 
 enum OrderDirection {
@@ -73,9 +192,64 @@ type PageInfo {
 }
 
 type Query {
+  conversation(id: ID!): Conversation!
+  conversations(
+    """Returns the elements that come after the specified cursor."""
+    after: String
+
+    """Returns the elements that come before the specified cursor."""
+    before: String
+
+    """Filter conversations using MongoDB query syntax."""
+    filter: ConversationFilter
+
+    """Returns up to the first `n` elements from the list."""
+    first: Int
+
+    """Returns up to the last `n` elements from the list."""
+    last: Int
+    notebookId: ID
+
+    """Ordering options for the returned conversations."""
+    orderBy: ConversationOrder
+
+    """
+    Apply one or multiple filters to the query.
+    Supported filter parameters:
+    `title`, `created_at`
+    """
+    query: String
+  ): ConversationConnection!
   currentUser: User!
   currentWorkspace: Workspace!
   currentWorkspaceMember: WorkspaceMember!
+  notebook(id: ID!): Notebook!
+  notebooks(
+    """Returns the elements that come after the specified cursor."""
+    after: String
+
+    """Returns the elements that come before the specified cursor."""
+    before: String
+
+    """Filter notebooks using MongoDB query syntax."""
+    filter: NotebookFilter
+
+    """Returns up to the first `n` elements from the list."""
+    first: Int
+
+    """Returns up to the last `n` elements from the list."""
+    last: Int
+
+    """Ordering options for the returned notebooks."""
+    orderBy: NotebookOrder
+
+    """
+    Apply one or multiple filters to the query.
+    Supported filter parameters:
+    `title`, `created_at`
+    """
+    query: String
+  ): NotebookConnection!
   workspace(id: ID!): Workspace
   workspaceMember(id: ID!): WorkspaceMember
   workspaceMemberByToken(token: String!): WorkspaceMember
@@ -158,6 +332,15 @@ type Query {
     """
     query: String
   ): WorkspaceConnection!
+}
+
+input UpdateConversationInput {
+  title: String
+}
+
+input UpdateNotebookInput {
+  description: String
+  title: String
 }
 
 input UpdateWorkspaceInput {

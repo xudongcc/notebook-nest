@@ -1,23 +1,18 @@
-import { EntityManager } from '@mikro-orm/postgresql';
-import { Logger } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
+import 'dotenv/config';
 
-import { AppModule } from './app/app.module';
+import knex from 'knex';
 
 async function bootstrap() {
-  const app = await NestFactory.createApplicationContext(AppModule);
-
-  app.enableShutdownHooks();
-
-  const logger = app.get(Logger);
-
-  const knex = app.get(EntityManager).fork().getKnex();
+  const db = knex({
+    client: 'pg',
+    connection: process.env.DATABASE_URL,
+  });
 
   // Tables excluded from RLS policies
   const rlsExcludedTables = ['account', 'session', 'verification'];
 
-  logger.log('Creating authenticated role...');
-  await knex.raw(/* SQL */ `
+  console.log('Creating authenticated role...');
+  await db.raw(/* SQL */ `
     DO $$
     BEGIN
       IF NOT EXISTS (
@@ -30,8 +25,8 @@ async function bootstrap() {
     $$;
   `);
 
-  logger.log('Creating anonymous role...');
-  await knex.raw(/* SQL */ `
+  console.log('Creating anonymous role...');
+  await db.raw(/* SQL */ `
     DO $$
     BEGIN
       IF NOT EXISTS (
@@ -44,53 +39,52 @@ async function bootstrap() {
     $$;
   `);
 
-  logger.log('Granting privileges to authenticated role...');
-  await knex.raw(/* SQL */ `
+  console.log('Granting privileges to authenticated role...');
+  await db.raw(/* SQL */ `
     ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO authenticated;
   `);
-  await knex.raw(/* SQL */ `
+  await db.raw(/* SQL */ `
     GRANT ALL ON ALL TABLES IN SCHEMA public TO authenticated;
   `);
 
-  logger.log('Granting privileges to anonymous role...');
-  await knex.raw(/* SQL */ `
+  console.log('Granting privileges to anonymous role...');
+  await db.raw(/* SQL */ `
     ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anonymous;
   `);
-  await knex.raw(/* SQL */ `
+  await db.raw(/* SQL */ `
     GRANT ALL ON ALL TABLES IN SCHEMA public TO anonymous;
   `);
 
-  logger.log('Creating extensions schema...');
-  await knex.raw(/* SQL */ `
+  console.log('Creating extensions schema...');
+  await db.raw(/* SQL */ `
     CREATE SCHEMA IF NOT EXISTS extensions;
   `);
 
-  logger.log('Granting usage on extensions schema...');
-  await knex.raw(/* SQL */ `
+  console.log('Granting usage on extensions schema...');
+  await db.raw(/* SQL */ `
     GRANT USAGE ON SCHEMA extensions TO authenticated;
   `);
-  await knex.raw(/* SQL */ `
+  await db.raw(/* SQL */ `
     GRANT USAGE ON SCHEMA extensions TO anonymous;
   `);
 
-  logger.log('Excluding tables from RLS...');
+  console.log('Excluding tables from RLS...');
   for (const table of rlsExcludedTables) {
-    await knex.raw(
-      `ALTER TABLE IF EXISTS public.?? DISABLE ROW LEVEL SECURITY`,
-      [table],
-    );
-    await knex.raw(
+    await db.raw(`ALTER TABLE IF EXISTS public.?? DISABLE ROW LEVEL SECURITY`, [
+      table,
+    ]);
+    await db.raw(
       `DROP POLICY IF EXISTS user_based_access_policy ON public.??`,
       [table],
     );
-    await knex.raw(
+    await db.raw(
       `DROP POLICY IF EXISTS workspace_based_access_policy ON public.??`,
       [table],
     );
   }
 
-  logger.log('Creating get_user_id function...');
-  await knex.raw(/* SQL */ `
+  console.log('Creating get_user_id function...');
+  await db.raw(/* SQL */ `
     CREATE OR REPLACE FUNCTION get_user_id() RETURNS bigint AS $$
     DECLARE
       user_id text;
@@ -104,8 +98,8 @@ async function bootstrap() {
     $$ LANGUAGE plpgsql;
   `);
 
-  logger.log('Creating get_workspace_id function...');
-  await knex.raw(/* SQL */ `
+  console.log('Creating get_workspace_id function...');
+  await db.raw(/* SQL */ `
     CREATE OR REPLACE FUNCTION get_workspace_id() RETURNS bigint AS $$
     DECLARE
       workspace_id text;
@@ -119,8 +113,8 @@ async function bootstrap() {
     $$ LANGUAGE plpgsql;
   `);
 
-  logger.log('Enabling RLS for tables with workspace_id column...');
-  await knex.raw(/* SQL */ `
+  console.log('Enabling RLS for tables with workspace_id column...');
+  await db.raw(/* SQL */ `
     DO $$
     DECLARE
         rec RECORD;
@@ -144,8 +138,8 @@ async function bootstrap() {
     $$;
   `);
 
-  logger.log('Enabling RLS for tables with user_id column...');
-  await knex.raw(/* SQL */ `
+  console.log('Enabling RLS for tables with user_id column...');
+  await db.raw(/* SQL */ `
     DO $$
     DECLARE
         rec RECORD;
@@ -169,8 +163,8 @@ async function bootstrap() {
     $$;
   `);
 
-  logger.log('Creating workspace_member invite access policy...');
-  await knex.raw(/* SQL */ `
+  console.log('Creating workspace_member invite access policy...');
+  await db.raw(/* SQL */ `
     DO $$
     BEGIN
         EXECUTE 'DROP POLICY IF EXISTS workspace_member_invite_access_policy ON public.workspace_member;';
@@ -184,9 +178,9 @@ async function bootstrap() {
     $$;
   `);
 
-  logger.log('Tenant setup completed successfully!');
+  console.log('Tenant setup completed successfully!');
 
-  await app.close();
+  await db.destroy();
 }
 
 void bootstrap();

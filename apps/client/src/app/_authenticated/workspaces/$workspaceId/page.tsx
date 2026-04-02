@@ -5,7 +5,7 @@ export const Route = createFileRoute(
 )({
   beforeLoad: ({ params: { workspaceId } }) => {
     throw redirect({
-      to: "/workspaces/$workspaceId/settings",
+      to: "/workspaces/$workspaceId/notebooks",
       params: { workspaceId },
     });
   },

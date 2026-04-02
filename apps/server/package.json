@@ -23,13 +23,13 @@
     "migration:up": "mikro-orm migration:up && node dist/setup-tenant.js",
     "migration:down": "mikro-orm migration:down",
     "seeder:create": "mikro-orm seeder:create",
-    "seeder:run": "mikro-orm seeder:run",
-    "mastra:dev": "mastra dev"
+    "seeder:run": "mikro-orm seeder:run"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.55",
     "@apollo/server": "^5.2.0",
     "@casl/ability": "^6.7.5",
+    "@mastra/ai-sdk": "^1.3.0",
     "@mastra/core": "^1.21.0",
     "@mastra/loggers": "^1.1.0",
     "@mastra/memory": "^1.13.0",
@@ -60,6 +60,7 @@
     "@nestjs/serve-static": "^5.0.4",
     "@types/fluent-ffmpeg": "^2.1.28",
     "@types/ms": "^2.1.0",
+    "ai": "^6.0.143",
     "axios": "^1.13.2",
     "better-auth": "^1.4.10",
     "bytes": "^3.1.2",
@@ -70,6 +71,7 @@
     "dotenv": "^17.2.3",
     "graphql": "^16.12.0",
     "graphql-type-json": "^0.3.2",
+    "knex": "^3.2.8",
     "lodash": "^4.17.21",
     "mastra": "^1.3.19",
     "ms": "^2.1.3",

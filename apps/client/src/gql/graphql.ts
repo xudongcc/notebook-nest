@@ -27,8 +27,18 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean };
   Int: { input: number; output: number };
   Float: { input: number; output: number };
+  /**
+   * A filter for Conversation that accepts MongoDB query syntax.
+   * Supported fields: title, created_at
+   */
+  ConversationFilter: { input: any; output: any };
   /** A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format. */
   DateTime: { input: any; output: any };
+  /**
+   * A filter for Notebook that accepts MongoDB query syntax.
+   * Supported fields: title, created_at
+   */
+  NotebookFilter: { input: any; output: any };
   /**
    * A filter for Workspace that accepts MongoDB query syntax.
    * Supported fields: name, created_at
@@ -60,6 +70,58 @@ export type AddWorkspaceMemberInput = {
   email: Scalars["String"]["input"];
 };
 
+export type Conversation = {
+  __typename?: "Conversation";
+  createdAt: Scalars["DateTime"]["output"];
+  deletedAt?: Maybe<Scalars["DateTime"]["output"]>;
+  id: Scalars["ID"]["output"];
+  title: Scalars["String"]["output"];
+  updatedAt: Scalars["DateTime"]["output"];
+};
+
+export type ConversationConnection = {
+  __typename?: "ConversationConnection";
+  /** A list of edges. */
+  edges: Array<ConversationEdge>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** Identifies the total count of items in the connection. */
+  totalCount: Scalars["Int"]["output"];
+};
+
+/** An auto-generated type which holds one Conversation and a cursor during pagination. */
+export type ConversationEdge = {
+  __typename?: "ConversationEdge";
+  /** A cursor for use in pagination. */
+  cursor: Scalars["String"]["output"];
+  /** The item at the end of ConversationEdge. */
+  node: Conversation;
+};
+
+/** Ordering options for conversation connections */
+export type ConversationOrder = {
+  /** The ordering direction. */
+  direction: OrderDirection;
+  /** The field to order conversations by. */
+  field: ConversationOrderField;
+};
+
+/** Properties by which conversation connections can be ordered. */
+export enum ConversationOrderField {
+  CREATED_AT = "CREATED_AT",
+  ID = "ID",
+}
+
+export type CreateConversationInput = {
+  notebookId: Scalars["ID"]["input"];
+  title: Scalars["String"]["input"];
+};
+
+export type CreateNotebookInput = {
+  description?: InputMaybe<Scalars["String"]["input"]>;
+  title: Scalars["String"]["input"];
+};
+
 export type CreateWorkspaceInput = {
   name: Scalars["String"]["input"];
 };
@@ -81,15 +143,21 @@ export type Mutation = {
   acceptWorkspaceInvite: AcceptWorkspaceInviteResult;
   addMembersToWorkspaceMemberGroup: WorkspaceMemberGroup;
   addWorkspaceMember: WorkspaceMember;
+  createConversation: Conversation;
+  createNotebook: Notebook;
   createWorkspace: Workspace;
   createWorkspaceInvite: WorkspaceMember;
   createWorkspaceMemberGroup: WorkspaceMemberGroup;
+  deleteConversation: Conversation;
+  deleteNotebook: Notebook;
   deleteWorkspace: Workspace;
   deleteWorkspaceMemberGroup: WorkspaceMemberGroup;
   removeMembersFromWorkspaceMemberGroup: WorkspaceMemberGroup;
   /** @deprecated Use deleteWorkspace instead */
   removeWorkspace: Workspace;
   removeWorkspaceMember: WorkspaceMember;
+  updateConversation: Conversation;
+  updateNotebook: Notebook;
   updateWorkspace: Workspace;
   updateWorkspaceMember?: Maybe<WorkspaceMember>;
   updateWorkspaceMemberGroup: WorkspaceMemberGroup;
@@ -109,6 +177,14 @@ export type MutationAddWorkspaceMemberArgs = {
   input: AddWorkspaceMemberInput;
 };
 
+export type MutationCreateConversationArgs = {
+  input: CreateConversationInput;
+};
+
+export type MutationCreateNotebookArgs = {
+  input: CreateNotebookInput;
+};
+
 export type MutationCreateWorkspaceArgs = {
   input: CreateWorkspaceInput;
 };
@@ -119,6 +195,14 @@ export type MutationCreateWorkspaceInviteArgs = {
 
 export type MutationCreateWorkspaceMemberGroupArgs = {
   input: CreateWorkspaceMemberGroupInput;
+};
+
+export type MutationDeleteConversationArgs = {
+  id: Scalars["ID"]["input"];
+};
+
+export type MutationDeleteNotebookArgs = {
+  id: Scalars["ID"]["input"];
 };
 
 export type MutationDeleteWorkspaceMemberGroupArgs = {
@@ -134,6 +218,16 @@ export type MutationRemoveWorkspaceMemberArgs = {
   id: Scalars["ID"]["input"];
 };
 
+export type MutationUpdateConversationArgs = {
+  id: Scalars["ID"]["input"];
+  input: UpdateConversationInput;
+};
+
+export type MutationUpdateNotebookArgs = {
+  id: Scalars["ID"]["input"];
+  input: UpdateNotebookInput;
+};
+
 export type MutationUpdateWorkspaceArgs = {
   input: UpdateWorkspaceInput;
 };
@@ -147,6 +241,49 @@ export type MutationUpdateWorkspaceMemberGroupArgs = {
   id: Scalars["ID"]["input"];
   input: UpdateWorkspaceMemberGroupInput;
 };
+
+export type Notebook = {
+  __typename?: "Notebook";
+  createdAt: Scalars["DateTime"]["output"];
+  deletedAt?: Maybe<Scalars["DateTime"]["output"]>;
+  description?: Maybe<Scalars["String"]["output"]>;
+  id: Scalars["ID"]["output"];
+  title: Scalars["String"]["output"];
+  updatedAt: Scalars["DateTime"]["output"];
+};
+
+export type NotebookConnection = {
+  __typename?: "NotebookConnection";
+  /** A list of edges. */
+  edges: Array<NotebookEdge>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** Identifies the total count of items in the connection. */
+  totalCount: Scalars["Int"]["output"];
+};
+
+/** An auto-generated type which holds one Notebook and a cursor during pagination. */
+export type NotebookEdge = {
+  __typename?: "NotebookEdge";
+  /** A cursor for use in pagination. */
+  cursor: Scalars["String"]["output"];
+  /** The item at the end of NotebookEdge. */
+  node: Notebook;
+};
+
+/** Ordering options for notebook connections */
+export type NotebookOrder = {
+  /** The ordering direction. */
+  direction: OrderDirection;
+  /** The field to order notebooks by. */
+  field: NotebookOrderField;
+};
+
+/** Properties by which notebook connections can be ordered. */
+export enum NotebookOrderField {
+  CREATED_AT = "CREATED_AT",
+  ID = "ID",
+}
 
 export enum OrderDirection {
   ASC = "ASC",
@@ -166,9 +303,13 @@ export type PageInfo = {
 
 export type Query = {
   __typename?: "Query";
+  conversation: Conversation;
+  conversations: ConversationConnection;
   currentUser: User;
   currentWorkspace: Workspace;
   currentWorkspaceMember: WorkspaceMember;
+  notebook: Notebook;
+  notebooks: NotebookConnection;
   workspace?: Maybe<Workspace>;
   workspaceMember?: Maybe<WorkspaceMember>;
   workspaceMemberByToken?: Maybe<WorkspaceMember>;
@@ -176,6 +317,35 @@ export type Query = {
   workspaceMemberGroups: WorkspaceMemberGroupConnection;
   workspaceMembers: WorkspaceMemberConnection;
   workspaces: WorkspaceConnection;
+};
+
+export type QueryConversationArgs = {
+  id: Scalars["ID"]["input"];
+};
+
+export type QueryConversationsArgs = {
+  after?: InputMaybe<Scalars["String"]["input"]>;
+  before?: InputMaybe<Scalars["String"]["input"]>;
+  filter?: InputMaybe<Scalars["ConversationFilter"]["input"]>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  last?: InputMaybe<Scalars["Int"]["input"]>;
+  notebookId?: InputMaybe<Scalars["ID"]["input"]>;
+  orderBy?: InputMaybe<ConversationOrder>;
+  query?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export type QueryNotebookArgs = {
+  id: Scalars["ID"]["input"];
+};
+
+export type QueryNotebooksArgs = {
+  after?: InputMaybe<Scalars["String"]["input"]>;
+  before?: InputMaybe<Scalars["String"]["input"]>;
+  filter?: InputMaybe<Scalars["NotebookFilter"]["input"]>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  last?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<NotebookOrder>;
+  query?: InputMaybe<Scalars["String"]["input"]>;
 };
 
 export type QueryWorkspaceArgs = {
@@ -222,6 +392,15 @@ export type QueryWorkspacesArgs = {
   last?: InputMaybe<Scalars["Int"]["input"]>;
   orderBy?: InputMaybe<WorkspaceOrder>;
   query?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export type UpdateConversationInput = {
+  title?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export type UpdateNotebookInput = {
+  description?: InputMaybe<Scalars["String"]["input"]>;
+  title?: InputMaybe<Scalars["String"]["input"]>;
 };
 
 export type UpdateWorkspaceInput = {
@@ -854,6 +1033,53 @@ export type UpdateWorkspaceMemberStatusFromMembersRouteMutation = {
     id: string;
     status: WorkspaceMemberStatus;
   } | null;
+};
+
+export type GetNotebooksQueryVariables = Exact<{
+  after?: InputMaybe<Scalars["String"]["input"]>;
+  before?: InputMaybe<Scalars["String"]["input"]>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  last?: InputMaybe<Scalars["Int"]["input"]>;
+  query?: InputMaybe<Scalars["String"]["input"]>;
+}>;
+
+export type GetNotebooksQuery = {
+  __typename?: "Query";
+  notebooks: {
+    __typename?: "NotebookConnection";
+    edges: Array<{
+      __typename?: "NotebookEdge";
+      node: {
+        __typename?: "Notebook";
+        id: string;
+        title: string;
+        description?: string | null;
+        createdAt: any;
+      };
+    }>;
+    pageInfo: {
+      __typename?: "PageInfo";
+      endCursor?: string | null;
+      hasNextPage: boolean;
+      hasPreviousPage: boolean;
+      startCursor?: string | null;
+    };
+  };
+};
+
+export type CreateNotebookMutationVariables = Exact<{
+  input: CreateNotebookInput;
+}>;
+
+export type CreateNotebookMutation = {
+  __typename?: "Mutation";
+  createNotebook: {
+    __typename?: "Notebook";
+    id: string;
+    title: string;
+    description?: string | null;
+    createdAt: any;
+  };
 };
 
 export type UpdateWorkspaceFromSettingsRouteMutationVariables = Exact<{
@@ -2910,6 +3136,227 @@ export const UpdateWorkspaceMemberStatusFromMembersRouteDocument = {
 } as unknown as DocumentNode<
   UpdateWorkspaceMemberStatusFromMembersRouteMutation,
   UpdateWorkspaceMemberStatusFromMembersRouteMutationVariables
+>;
+export const GetNotebooksDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "query",
+      name: { kind: "Name", value: "getNotebooks" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "after" },
+          },
+          type: { kind: "NamedType", name: { kind: "Name", value: "String" } },
+        },
+        {
+          kind: "VariableDefinition",
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "before" },
+          },
+          type: { kind: "NamedType", name: { kind: "Name", value: "String" } },
+        },
+        {
+          kind: "VariableDefinition",
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "first" },
+          },
+          type: { kind: "NamedType", name: { kind: "Name", value: "Int" } },
+        },
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "last" } },
+          type: { kind: "NamedType", name: { kind: "Name", value: "Int" } },
+        },
+        {
+          kind: "VariableDefinition",
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "query" },
+          },
+          type: { kind: "NamedType", name: { kind: "Name", value: "String" } },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "notebooks" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "after" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "after" },
+                },
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "before" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "before" },
+                },
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "first" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "first" },
+                },
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "last" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "last" },
+                },
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "query" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "query" },
+                },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "edges" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "node" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "id" },
+                            },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "title" },
+                            },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "description" },
+                            },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "createdAt" },
+                            },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "pageInfo" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "endCursor" },
+                      },
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "hasNextPage" },
+                      },
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "hasPreviousPage" },
+                      },
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "startCursor" },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<GetNotebooksQuery, GetNotebooksQueryVariables>;
+export const CreateNotebookDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "mutation",
+      name: { kind: "Name", value: "createNotebook" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "input" },
+          },
+          type: {
+            kind: "NonNullType",
+            type: {
+              kind: "NamedType",
+              name: { kind: "Name", value: "CreateNotebookInput" },
+            },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "createNotebook" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "input" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "input" },
+                },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                { kind: "Field", name: { kind: "Name", value: "id" } },
+                { kind: "Field", name: { kind: "Name", value: "title" } },
+                { kind: "Field", name: { kind: "Name", value: "description" } },
+                { kind: "Field", name: { kind: "Name", value: "createdAt" } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<
+  CreateNotebookMutation,
+  CreateNotebookMutationVariables
 >;
 export const UpdateWorkspaceFromSettingsRouteDocument = {
   kind: "Document",

@@ -1,6 +1,6 @@
 import { Migration } from '@mikro-orm/migrations';
 
-export class Migration20260106073856 extends Migration {
+export class Migration20260402144428 extends Migration {
 
   override async up(): Promise<void> {
     this.addSql(`create table "user" ("id" bigserial primary key, "email_verified" boolean not null default false, "image" text null, "name" varchar(255) not null, "email" varchar(255) not null, "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now());`);
@@ -18,8 +18,19 @@ export class Migration20260106073856 extends Migration {
     this.addSql(`create index "workspace_deleted_at_index" on "workspace" ("deleted_at");`);
     this.addSql(`create index "workspace_created_at_index" on "workspace" ("created_at");`);
 
-    this.addSql(`create table "workspace_member" ("id" bigserial primary key, "name" varchar(255) not null, "email" varchar(255) null, "searchable_name" varchar(255) null, "role" text check ("role" in ('OWNER', 'ADMIN', 'MEMBER')) not null default 'MEMBER', "permissions" text[] not null default '{}', "invited_by_id" bigint null, "invited_by_user_name" varchar(255) null, "invite_token" text null, "invite_status" text check ("invite_status" in ('PENDING', 'ACCEPTED', 'EXPIRED')) null, "invite_expires_at" timestamptz null, "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now(), "user_id" bigint null, "workspace_id" bigint not null);`);
-    this.addSql(`create index "workspace_member_searchable_name_index" on "public"."workspace_member" using gin(to_tsvector('simple', "searchable_name"));`);
+    this.addSql(`create table "notebook" ("id" bigserial primary key, "title" varchar(255) not null, "description" text null, "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now(), "deleted_at" timestamptz null, "workspace_id" bigint not null);`);
+    this.addSql(`create index "notebook_workspace_id_index" on "notebook" ("workspace_id");`);
+    this.addSql(`create index "notebook_deleted_at_index" on "notebook" ("deleted_at");`);
+    this.addSql(`create index "notebook_created_at_index" on "notebook" ("created_at");`);
+
+    this.addSql(`create table "conversation" ("id" bigserial primary key, "title" varchar(255) not null, "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now(), "deleted_at" timestamptz null, "notebook_id" bigint not null, "workspace_id" bigint not null);`);
+    this.addSql(`create index "conversation_workspace_id_index" on "conversation" ("workspace_id");`);
+    this.addSql(`create index "conversation_notebook_id_index" on "conversation" ("notebook_id");`);
+    this.addSql(`create index "conversation_deleted_at_index" on "conversation" ("deleted_at");`);
+    this.addSql(`create index "conversation_created_at_index" on "conversation" ("created_at");`);
+
+    this.addSql(`create table "workspace_member" ("id" bigserial primary key, "name" varchar(255) not null, "email" varchar(255) null, "searchable_name" tsvector null, "role" text check ("role" in ('OWNER', 'ADMIN', 'MEMBER')) not null default 'MEMBER', "permissions" text[] not null default '{}', "invited_by_id" bigint null, "invited_by_user_name" varchar(255) null, "invite_token" text null, "status" text check ("status" in ('ACTIVE', 'INVITING', 'INVITE_EXPIRED', 'DISABLED')) not null default 'ACTIVE', "invite_expires_at" timestamptz null, "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now(), "user_id" bigint null, "workspace_id" bigint not null);`);
+    this.addSql(`create index "workspace_member_searchable_name_index" on "public"."workspace_member" using gin("searchable_name");`);
     this.addSql(`create index "workspace_member_workspace_id_index" on "workspace_member" ("workspace_id");`);
     this.addSql(`create index "workspace_member_user_id_index" on "workspace_member" ("user_id");`);
     this.addSql(`create index "workspace_member_created_at_index" on "workspace_member" ("created_at");`);
@@ -29,7 +40,9 @@ export class Migration20260106073856 extends Migration {
     this.addSql(`alter table "workspace_member" add constraint "workspace_member_invite_token_workspace_id_unique" unique ("invite_token", "workspace_id");`);
     this.addSql(`alter table "workspace_member" add constraint "workspace_member_user_id_workspace_id_unique" unique ("user_id", "workspace_id");`);
 
-    this.addSql(`create table "workspace_member_group" ("id" bigserial primary key, "name" varchar(255) not null, "description" text null, "permissions" text[] not null default '{}', "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now(), "workspace_id" bigint not null);`);
+    this.addSql(`create table "workspace_member_group" ("id" bigserial primary key, "name" varchar(255) not null, "searchable_name" tsvector null, "description" text null, "searchable_description" tsvector null, "permissions" text[] not null default '{}', "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now(), "workspace_id" bigint not null);`);
+    this.addSql(`create index "workspace_member_group_searchable_description_index" on "public"."workspace_member_group" using gin("searchable_description");`);
+    this.addSql(`create index "workspace_member_group_searchable_name_index" on "public"."workspace_member_group" using gin("searchable_name");`);
     this.addSql(`create index "workspace_member_group_created_at_index" on "workspace_member_group" ("created_at");`);
     this.addSql(`alter table "workspace_member_group" add constraint "workspace_member_group_name_workspace_id_unique" unique ("name", "workspace_id");`);
 
@@ -40,6 +53,11 @@ export class Migration20260106073856 extends Migration {
     this.addSql(`alter table "session" add constraint "session_user_id_foreign" foreign key ("user_id") references "user" ("id") on delete cascade;`);
 
     this.addSql(`alter table "account" add constraint "account_user_id_foreign" foreign key ("user_id") references "user" ("id") on delete cascade;`);
+
+    this.addSql(`alter table "notebook" add constraint "notebook_workspace_id_foreign" foreign key ("workspace_id") references "workspace" ("id") on update cascade on delete cascade;`);
+
+    this.addSql(`alter table "conversation" add constraint "conversation_notebook_id_foreign" foreign key ("notebook_id") references "notebook" ("id") on update cascade on delete cascade;`);
+    this.addSql(`alter table "conversation" add constraint "conversation_workspace_id_foreign" foreign key ("workspace_id") references "workspace" ("id") on update cascade on delete cascade;`);
 
     this.addSql(`alter table "workspace_member" add constraint "workspace_member_invited_by_id_foreign" foreign key ("invited_by_id") references "user" ("id") on update cascade on delete set null;`);
     this.addSql(`alter table "workspace_member" add constraint "workspace_member_user_id_foreign" foreign key ("user_id") references "user" ("id") on update cascade on delete cascade;`);
@@ -60,9 +78,15 @@ export class Migration20260106073856 extends Migration {
 
     this.addSql(`alter table "workspace_member" drop constraint "workspace_member_user_id_foreign";`);
 
+    this.addSql(`alter table "notebook" drop constraint "notebook_workspace_id_foreign";`);
+
+    this.addSql(`alter table "conversation" drop constraint "conversation_workspace_id_foreign";`);
+
     this.addSql(`alter table "workspace_member" drop constraint "workspace_member_workspace_id_foreign";`);
 
     this.addSql(`alter table "workspace_member_group" drop constraint "workspace_member_group_workspace_id_foreign";`);
+
+    this.addSql(`alter table "conversation" drop constraint "conversation_notebook_id_foreign";`);
 
     this.addSql(`alter table "workspace_member_group_member" drop constraint "workspace_member_group_member_member_id_foreign";`);
 
@@ -77,6 +101,10 @@ export class Migration20260106073856 extends Migration {
     this.addSql(`drop table if exists "verification" cascade;`);
 
     this.addSql(`drop table if exists "workspace" cascade;`);
+
+    this.addSql(`drop table if exists "notebook" cascade;`);
+
+    this.addSql(`drop table if exists "conversation" cascade;`);
 
     this.addSql(`drop table if exists "workspace_member" cascade;`);
 
