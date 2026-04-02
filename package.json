@@ -1,0 +1,30 @@
+{
+  "name": "@repo/workspace",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "volta": {
+    "node": "24.13.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types",
+    "prepublish": "npm run build",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@commitlint/config-conventional": "^20.3.0",
+    "husky": "^9.1.7"
+  },
+  "devDependencies": {
+    "prettier": "^3.7.4",
+    "turbo": "^2.7.3",
+    "typescript": "5.9.3"
+  }
+}

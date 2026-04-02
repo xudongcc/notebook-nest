@@ -1,0 +1,111 @@
+.merge_request_rules: &merge_request_rules
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop"
+
+.release_merge_request_rules: &release_merge_request_rules
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "beta"
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "alpha"
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^[0-9]+(.([0-9]+|x))?.x$/
+
+.push_branch_rules: &push_branch_rules
+  - if: $CI_COMMIT_BRANCH =~ /^[0-9]+(.([0-9]+|x))?.x$/
+  - if: $CI_COMMIT_BRANCH == "master"
+  - if: $CI_COMMIT_BRANCH == "beta"
+  - if: $CI_COMMIT_BRANCH == "alpha"
+
+.pnpm_cache: &pnpm_cache
+  key:
+    files:
+      - pnpm-lock.yaml
+  paths:
+    - .pnpm-store
+  policy: pull
+
+.pnpm_template: &pnpm_template
+  image: registry.internal.codefriend.top/ci/node:22
+  before_script:
+    - export PNPM_HOME="/pnpm"
+    - export PATH="$PNPM_HOME:$PATH"
+    - corepack enable pnpm
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+  cache:
+    - *pnpm_cache
+
+.dockerized_template: &dockerized_template
+  image: registry.internal.codefriend.top/ci/kaniko-project/executor:v1.9.0-debug
+  before_script:
+    - export DOCKER_TAG=${CI_COMMIT_TAG#v}
+    - if [ -z "$DOCKERFILE_PATH" ]; then export DOCKERFILE_PATH="${CI_PROJECT_DIR}/Dockerfile"; fi
+    - if [ -z "$DOCKER_REPOSITORY" ]; then export DOCKER_REPOSITORY="$CI_PROJECT_PATH"; fi
+    - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"},\"$DOCKER_REGISTRY\":{\"auth\":\"$(printf "%s:%s" ${DOCKER_USERNAME} "${DOCKER_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+  script:
+    - /kaniko/executor
+      --cache=true
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${DOCKERFILE_PATH}"
+      --destination "${DOCKER_REGISTRY}/${DOCKER_REPOSITORY}:${DOCKER_TAG}"
+
+stages:
+  - build
+  - lint
+  - test
+  - release
+  - dockerized
+
+build:
+  <<: *pnpm_template
+  stage: build
+  script:
+    - pnpm build
+  rules:
+    - *merge_request_rules
+  cache:
+    - <<: *pnpm_cache
+      policy: pull-push
+    - key:
+        files:
+          - pnpm-lock.yaml
+      paths:
+        - .turbo
+        - node_modules/.cache/turbo
+        - apps/*/.next/cache
+        - apps/*/.turbo
+  artifacts:
+    expire_in: 1 days
+    when: on_success
+    paths:
+      - apps/*/dist
+      - packages/*/dist
+
+lint:
+  <<: *pnpm_template
+  stage: lint
+  script:
+    - pnpm lint
+  rules:
+    - *merge_request_rules
+
+semantic-release:
+  <<: *pnpm_template
+  stage: release
+  script:
+    - pnpm -g install semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/gitlab
+    - semantic-release
+  rules:
+    - *push_branch_rules
+
+dockerized:
+  <<: *dockerized_template
+  stage: dockerized
+  variables:
+    DOCKERFILE_PATH: ./Dockerfile
+    DOCKER_REPOSITORY: $CI_PROJECT_PATH
+  script:
+    - /kaniko/executor
+      --cache=false
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${DOCKERFILE_PATH}"
+      --destination "${DOCKER_REGISTRY}/${DOCKER_REPOSITORY}:${DOCKER_TAG}"
+  rules:
+    - if: $CI_COMMIT_TAG

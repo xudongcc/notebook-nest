@@ -1,0 +1,23 @@
+{
+  "action": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "create": "Create",
+    "creating": "Creating...",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "disable": "Disable",
+    "edit": "Edit",
+    "enable": "Enable",
+    "save": "Save",
+    "saving": "Saving..."
+  },
+  "app": {
+    "name": "Project Template"
+  },
+  "contextualSaveBar": {
+    "discard": "Discard",
+    "message": "Unsaved changes"
+  }
+}
