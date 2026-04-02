@@ -1,17 +1,17 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type PagePanelShellProps = {
+type NotebookPanelShellProps = {
   label?: string;
   className?: string;
   children: ReactNode;
 };
 
-export function PagePanelShell({
+export function NotebookPanelShell({
   label,
   className,
   children,
-}: PagePanelShellProps) {
+}: NotebookPanelShellProps) {
   return (
     <section
       className={cn(

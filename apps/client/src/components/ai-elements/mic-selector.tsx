@@ -1,6 +1,17 @@
 "use client";
 
 import { useControllableState } from "@radix-ui/react-use-controllable-state";
+import { ChevronsUpDownIcon } from "lucide-react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -15,22 +26,11 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { ChevronsUpDownIcon } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
 
 const deviceIdRegex = /\(([\da-fA-F]{4}:[\da-fA-F]{4})\)$/;
 
 interface MicSelectorContextType {
-  data: MediaDeviceInfo[];
+  data: Array<MediaDeviceInfo>;
   value: string | undefined;
   onValueChange?: (value: string) => void;
   open: boolean;
@@ -50,7 +50,7 @@ const MicSelectorContext = createContext<MicSelectorContextType>({
 });
 
 export const useAudioDevices = () => {
-  const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
+  const [devices, setDevices] = useState<Array<MediaDeviceInfo>>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [hasPermission, setHasPermission] = useState(false);
@@ -62,7 +62,7 @@ export const useAudioDevices = () => {
 
       const deviceList = await navigator.mediaDevices.enumerateDevices();
       const audioInputs = deviceList.filter(
-        (device) => device.kind === "audioinput"
+        (device) => device.kind === "audioinput",
       );
 
       setDevices(audioInputs);
@@ -98,7 +98,7 @@ export const useAudioDevices = () => {
 
       const deviceList = await navigator.mediaDevices.enumerateDevices();
       const audioInputs = deviceList.filter(
-        (device) => device.kind === "audioinput"
+        (device) => device.kind === "audioinput",
       );
 
       setDevices(audioInputs);
@@ -134,7 +134,7 @@ export const useAudioDevices = () => {
     return () => {
       navigator.mediaDevices.removeEventListener(
         "devicechange",
-        handleDeviceChange
+        handleDeviceChange,
       );
     };
   }, [hasPermission, loadDevicesWithPermission, loadDevicesWithoutPermission]);
@@ -194,7 +194,7 @@ export const MicSelector = ({
       value,
       width,
     }),
-    [devices, onOpenChange, onValueChange, open, setWidth, value, width]
+    [devices, onOpenChange, onValueChange, open, setWidth, value, width],
   );
 
   return (
@@ -240,7 +240,7 @@ export const MicSelectorTrigger = ({
         <Button variant="outline" {...props} ref={ref}>
           {children}
           <ChevronsUpDownIcon
-            className="shrink-0 text-muted-foreground"
+            className="text-muted-foreground shrink-0"
             size={16}
           />
         </Button>
@@ -285,7 +285,7 @@ export type MicSelectorListProps = Omit<
   ComponentProps<typeof CommandList>,
   "children"
 > & {
-  children: (devices: MediaDeviceInfo[]) => ReactNode;
+  children: (devices: Array<MediaDeviceInfo>) => ReactNode;
 };
 
 export const MicSelectorList = ({
@@ -314,7 +314,7 @@ export const MicSelectorItem = (props: MicSelectorItemProps) => {
       onValueChange?.(currentValue);
       onOpenChange?.(false);
     },
-    [onValueChange, onOpenChange]
+    [onValueChange, onOpenChange],
   );
 
   return <CommandItem onSelect={handleSelect} {...props} />;

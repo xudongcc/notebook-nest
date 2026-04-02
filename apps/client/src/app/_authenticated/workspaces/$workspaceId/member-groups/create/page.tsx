@@ -115,7 +115,9 @@ function CreateWorkspaceMemberGroupComponent() {
                 <Input
                   id={field.name}
                   name={field.name}
-                  label={t("workspace-member-group:detail.form.name_field.label")}
+                  label={t(
+                    "workspace-member-group:detail.form.name_field.label",
+                  )}
                   description={t(
                     "workspace-member-group:detail.form.name_field.description",
                   )}

@@ -1,6 +1,19 @@
 "use client";
 
 import { useControllableState } from "@radix-ui/react-use-controllable-state";
+import {
+  CircleSmallIcon,
+  MarsIcon,
+  MarsStrokeIcon,
+  NonBinaryIcon,
+  PauseIcon,
+  PlayIcon,
+  TransgenderIcon,
+  VenusAndMarsIcon,
+  VenusIcon,
+} from "lucide-react";
+import { createContext, useCallback, useContext, useMemo } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -21,19 +34,6 @@ import {
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
-import {
-  CircleSmallIcon,
-  MarsIcon,
-  MarsStrokeIcon,
-  NonBinaryIcon,
-  PauseIcon,
-  PlayIcon,
-  TransgenderIcon,
-  VenusAndMarsIcon,
-  VenusIcon,
-} from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
-import { createContext, useCallback, useContext, useMemo } from "react";
 
 interface VoiceSelectorContextValue {
   value: string | undefined;
@@ -43,14 +43,14 @@ interface VoiceSelectorContextValue {
 }
 
 const VoiceSelectorContext = createContext<VoiceSelectorContextValue | null>(
-  null
+  null,
 );
 
 export const useVoiceSelector = () => {
   const context = useContext(VoiceSelectorContext);
   if (!context) {
     throw new Error(
-      "VoiceSelector components must be used within VoiceSelector"
+      "VoiceSelector components must be used within VoiceSelector",
     );
   }
   return context;
@@ -90,12 +90,12 @@ export const VoiceSelector = ({
       setOpen(nextOpen);
       onOpenChange?.(nextOpen, eventDetails);
     },
-    [onOpenChange, setOpen]
+    [onOpenChange, setOpen],
   );
 
   const voiceSelectorContext = useMemo(
     () => ({ open, setOpen, setValue, value }),
-    [value, setValue, open, setOpen]
+    [value, setValue, open, setOpen],
   );
 
   return (
@@ -475,7 +475,7 @@ export const VoiceSelectorBullet = ({
 }: VoiceSelectorBulletProps) => (
   <span
     aria-hidden="true"
-    className={cn("select-none text-border", className)}
+    className={cn("text-border select-none", className)}
     {...props}
   >
     &bull;
@@ -505,7 +505,7 @@ export const VoiceSelectorPreview = ({
       onClick?.(event);
       onPlay?.();
     },
-    [onClick, onPlay]
+    [onClick, onPlay],
   );
 
   let icon = <PlayIcon className="size-3" />;

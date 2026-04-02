@@ -31,11 +31,13 @@ const PermissionDynamicModule = PermissionModule.forRootAsync({
         }
 
         // 获取 workspaceMember 所在的所有成员组
-        const workspaceMemberGroups = await em.find(WorkspaceMemberGroup, {
-          groupMembers: {
-            member: workspaceMember,
-          },
-        });
+        const workspaceMemberGroups = await em
+          .fork()
+          .find(WorkspaceMemberGroup, {
+            groupMembers: {
+              member: workspaceMember,
+            },
+          });
 
         // 合并成员组权限和成员权限，去重, 联合权限，取并集
         const permissions = [
@@ -45,11 +47,11 @@ const PermissionDynamicModule = PermissionModule.forRootAsync({
           ]),
         ];
 
-        const { can, cannot,build } = new PermissionAbilityBuilder();
+        const { can, cannot, build } = new PermissionAbilityBuilder();
 
         can(PermissionAction.CREATE, Workspace);
 
-        if (workspaceMember.role === WorkspaceMemberRole.OWNER)  {
+        if (workspaceMember.role === WorkspaceMemberRole.OWNER) {
           can(PermissionAction.MANAGE, 'all');
         } else if (workspaceMember.role === WorkspaceMemberRole.ADMIN) {
           can(PermissionAction.MANAGE, 'all');

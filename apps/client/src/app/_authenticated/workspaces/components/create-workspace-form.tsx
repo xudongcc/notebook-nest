@@ -84,8 +84,7 @@ export function CreateWorkspaceForm() {
             onChange={(e) => field.handleChange(e.target.value)}
             onBlur={field.handleBlur}
             error={
-              field.form.state.isSubmitted &&
-              field.state.meta.errors.length > 0
+              field.form.state.isSubmitted && field.state.meta.errors.length > 0
                 ? field.state.meta.errors.join(", ")
                 : undefined
             }
@@ -95,7 +94,11 @@ export function CreateWorkspaceForm() {
 
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
-          <Button type="submit" loading={isSubmitting || loading} className="w-full">
+          <Button
+            type="submit"
+            loading={isSubmitting || loading}
+            className="w-full"
+          >
             创建工作空间
           </Button>
         )}

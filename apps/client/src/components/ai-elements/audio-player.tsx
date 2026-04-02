@@ -1,12 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import {
-  ButtonGroup,
-  ButtonGroupText,
-} from "@/components/ui/button-group";
-import { cn } from "@/lib/utils";
-import type { Experimental_SpeechResult as SpeechResult } from "ai";
 import {
   MediaControlBar,
   MediaController,
@@ -19,7 +12,11 @@ import {
   MediaTimeRange,
   MediaVolumeRange,
 } from "media-chrome/react";
-import type { ComponentProps, CSSProperties } from "react";
+import type { Experimental_SpeechResult as SpeechResult } from "ai";
+import type { CSSProperties, ComponentProps } from "react";
+import { Button } from "@/components/ui/button";
+import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group";
+import { cn } from "@/lib/utils";
 
 export type AudioPlayerProps = Omit<
   ComponentProps<typeof MediaController>,

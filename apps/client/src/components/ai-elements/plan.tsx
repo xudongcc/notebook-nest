@@ -1,5 +1,9 @@
 "use client";
 
+import { ChevronsUpDownIcon } from "lucide-react";
+import { createContext, useContext, useMemo } from "react";
+import { Shimmer } from "./shimmer";
+import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,11 +20,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
-import { ChevronsUpDownIcon } from "lucide-react";
-import type { ComponentProps } from "react";
-import { createContext, useContext, useMemo } from "react";
 
-import { Shimmer } from "./shimmer";
 
 interface PlanContextValue {
   isStreaming: boolean;
@@ -52,7 +52,9 @@ export const Plan = ({
     <PlanContext.Provider value={contextValue}>
       <Collapsible
         data-slot="plan"
-        render={<Card className={cn("shadow-none", className)}>{children}</Card>}
+        render={
+          <Card className={cn("shadow-none", className)}>{children}</Card>
+        }
         {...props}
       />
     </PlanContext.Provider>
@@ -120,7 +122,9 @@ export const PlanAction = (props: PlanActionProps) => (
 export type PlanContentProps = ComponentProps<typeof CardContent>;
 
 export const PlanContent = (props: PlanContentProps) => (
-  <CollapsibleContent render={<CardContent data-slot="plan-content" {...props} />} />
+  <CollapsibleContent
+    render={<CardContent data-slot="plan-content" {...props} />}
+  />
 );
 
 export type PlanFooterProps = ComponentProps<"div">;

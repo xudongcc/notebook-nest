@@ -1,12 +1,5 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { cn } from "@/lib/utils";
 import {
   CheckCircle2Icon,
   ChevronRightIcon,
@@ -14,8 +7,15 @@ import {
   CircleIcon,
   XCircleIcon,
 } from "lucide-react";
-import type { ComponentProps, HTMLAttributes } from "react";
 import { createContext, useContext, useMemo } from "react";
+import type { ComponentProps, HTMLAttributes } from "react";
+import { Badge } from "@/components/ui/badge";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { cn } from "@/lib/utils";
 
 type TestStatus = "passed" | "failed" | "skipped" | "running";
 
@@ -50,7 +50,7 @@ export const TestResultsHeader = ({
   <div
     className={cn(
       "flex items-center justify-between border-b px-4 py-3",
-      className
+      className,
     )}
     {...props}
   >
@@ -141,7 +141,7 @@ export const TestResults = ({
   return (
     <TestResultsContext.Provider value={contextValue}>
       <div
-        className={cn("rounded-lg border bg-background", className)}
+        className={cn("bg-background rounded-lg border", className)}
         {...props}
       >
         {children ??
@@ -176,7 +176,7 @@ export const TestResultsProgress = ({
     <div className={cn("space-y-2", className)} {...props}>
       {children ?? (
         <>
-          <div className="flex h-2 overflow-hidden rounded-full bg-muted">
+          <div className="bg-muted flex h-2 overflow-hidden rounded-full">
             <div
               className="bg-green-500 transition-all"
               style={{ width: `${passedPercent}%` }}
@@ -186,7 +186,7 @@ export const TestResultsProgress = ({
               style={{ width: `${failedPercent}%` }}
             />
           </div>
-          <div className="flex justify-between text-muted-foreground text-xs">
+          <div className="text-muted-foreground flex justify-between text-xs">
             <span>
               {summary.passed}/{summary.total} tests passed
             </span>
@@ -275,14 +275,14 @@ export const TestSuiteName = ({
   return (
     <CollapsibleTrigger
       className={cn(
-        "group flex w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-muted/50",
-        className
+        "group hover:bg-muted/50 flex w-full items-center gap-2 px-4 py-3 text-left transition-colors",
+        className,
       )}
       {...props}
     >
-      <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-90" />
+      <ChevronRightIcon className="text-muted-foreground size-4 shrink-0 transition-transform group-data-[state=open]:rotate-90" />
       <TestStatusIcon status={status} />
-      <span className="font-medium text-sm">{children ?? name}</span>
+      <span className="text-sm font-medium">{children ?? name}</span>
     </CollapsibleTrigger>
   );
 };
@@ -377,7 +377,7 @@ export const TestDuration = ({
 
   return (
     <span
-      className={cn("ml-auto text-muted-foreground text-xs", className)}
+      className={cn("text-muted-foreground ml-auto text-xs", className)}
       {...props}
     >
       {children ?? `${duration}ms`}
@@ -420,7 +420,7 @@ export const Test = ({
 }: TestProps) => {
   const contextValue = useMemo(
     () => ({ duration, name, status }),
-    [duration, name, status]
+    [duration, name, status],
   );
 
   return (
@@ -451,7 +451,7 @@ export const TestError = ({
   <div
     className={cn(
       "mt-2 rounded-md bg-red-50 p-3 dark:bg-red-900/20",
-      className
+      className,
     )}
     {...props}
   >
@@ -468,8 +468,8 @@ export const TestErrorMessage = ({
 }: TestErrorMessageProps) => (
   <p
     className={cn(
-      "font-medium text-red-700 text-sm dark:text-red-400",
-      className
+      "text-sm font-medium text-red-700 dark:text-red-400",
+      className,
     )}
     {...props}
   >
@@ -486,8 +486,8 @@ export const TestErrorStack = ({
 }: TestErrorStackProps) => (
   <pre
     className={cn(
-      "mt-2 overflow-auto font-mono text-red-600 text-xs dark:text-red-400",
-      className
+      "mt-2 overflow-auto font-mono text-xs text-red-600 dark:text-red-400",
+      className,
     )}
     {...props}
   >

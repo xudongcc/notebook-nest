@@ -7,7 +7,7 @@ import {
   PlateContent,
   usePlateEditor,
 } from "platejs/react";
-import { PagePanelShell } from "@/components/page-workbench/page-panel-shell";
+import { NotebookPanelShell } from "@/components/notebook-workbench/notebook-panel-shell";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 const initialValue = [
@@ -29,14 +29,14 @@ const initialValue = [
   },
 ];
 
-export function PageEditorPanel() {
+export function NotebookEditorPanel() {
   const editor = usePlateEditor({
     plugins: [ParagraphPlugin],
     value: initialValue,
   });
 
   return (
-    <PagePanelShell label="Editor" className="h-full">
+    <NotebookPanelShell label="Editor" className="h-full">
       <ScrollArea className="min-h-0 flex-1">
         <div className="min-h-full p-4">
           <Plate editor={editor}>
@@ -49,6 +49,6 @@ export function PageEditorPanel() {
           </Plate>
         </div>
       </ScrollArea>
-    </PagePanelShell>
+    </NotebookPanelShell>
   );
 }

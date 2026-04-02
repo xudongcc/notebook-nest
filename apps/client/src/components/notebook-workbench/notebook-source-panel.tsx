@@ -1,10 +1,10 @@
 import { FileStack, Globe, Plus } from "lucide-react";
-import { PagePanelShell } from "@/components/page-workbench/page-panel-shell";
+import { NotebookPanelShell } from "@/components/notebook-workbench/notebook-panel-shell";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-export function PageSourcePanel() {
+export function NotebookSourcePanel() {
   return (
-    <PagePanelShell label="Source" className="h-full">
+    <NotebookPanelShell label="Source" className="h-full">
       <ScrollArea className="min-h-0 flex-1">
         <div className="flex min-h-full flex-col gap-3 p-4">
           <button
@@ -58,6 +58,6 @@ export function PageSourcePanel() {
           </div>
         </div>
       </ScrollArea>
-    </PagePanelShell>
+    </NotebookPanelShell>
   );
 }

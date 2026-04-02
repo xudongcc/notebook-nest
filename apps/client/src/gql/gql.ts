@@ -36,6 +36,7 @@ type Documents = {
   "\n  query getWorkspaceMembersFromMembersRoute(\n    $after: String\n    $before: String\n    $first: Int\n    $last: Int\n    $filter: WorkspaceMemberFilter\n    $orderBy: WorkspaceMemberOrder\n    $query: String\n  ) {\n    workspaceMembers(\n      after: $after\n      before: $before\n      first: $first\n      last: $last\n      orderBy: $orderBy\n      filter: $filter\n      query: $query\n    ) {\n      edges {\n        node {\n          id\n          name\n          email\n          role\n          status\n          createdAt\n          user {\n            id\n            name\n            email\n          }\n        }\n      }\n      pageInfo {\n        endCursor\n        hasNextPage\n        hasPreviousPage\n        startCursor\n      }\n    }\n  }\n": typeof types.GetWorkspaceMembersFromMembersRouteDocument;
   "\n  mutation removeWorkspaceMemberFromMembersRoute($id: ID!) {\n    removeWorkspaceMember(id: $id) {\n      id\n    }\n  }\n": typeof types.RemoveWorkspaceMemberFromMembersRouteDocument;
   "\n  mutation updateWorkspaceMemberStatusFromMembersRoute(\n    $id: ID!\n    $input: UpdateWorkspaceMemberInput!\n  ) {\n    updateWorkspaceMember(id: $id, input: $input) {\n      id\n      status\n    }\n  }\n": typeof types.UpdateWorkspaceMemberStatusFromMembersRouteDocument;
+  "\n  query getNotebook($id: ID!) {\n    notebook(id: $id) {\n      id\n      title\n      description\n    }\n  }\n": typeof types.GetNotebookDocument;
   "\n  query getNotebooks(\n    $after: String\n    $before: String\n    $first: Int\n    $last: Int\n    $query: String\n  ) {\n    notebooks(\n      after: $after\n      before: $before\n      first: $first\n      last: $last\n      query: $query\n    ) {\n      edges {\n        node {\n          id\n          title\n          description\n          createdAt\n        }\n      }\n      pageInfo {\n        endCursor\n        hasNextPage\n        hasPreviousPage\n        startCursor\n      }\n    }\n  }\n": typeof types.GetNotebooksDocument;
   "\n  mutation createNotebook($input: CreateNotebookInput!) {\n    createNotebook(input: $input) {\n      id\n      title\n      description\n      createdAt\n    }\n  }\n": typeof types.CreateNotebookDocument;
   "\n  mutation updateWorkspaceFromSettingsRoute($input: UpdateWorkspaceInput!) {\n    updateWorkspace(input: $input) {\n      id\n      name\n    }\n  }\n": typeof types.UpdateWorkspaceFromSettingsRouteDocument;
@@ -43,10 +44,11 @@ type Documents = {
   "\n  mutation createWorkspaceFromCreateWorkspaceForm(\n    $input: CreateWorkspaceInput!\n  ) {\n    createWorkspace(input: $input) {\n      id\n    }\n  }\n": typeof types.CreateWorkspaceFromCreateWorkspaceFormDocument;
   "\n  mutation createWorkspaceFromCreateWorkspaceRoute(\n    $input: CreateWorkspaceInput!\n  ) {\n    createWorkspace(input: $input) {\n      id\n    }\n  }\n": typeof types.CreateWorkspaceFromCreateWorkspaceRouteDocument;
   "\n  query getFirstWorkspaceFromWorkspacesRoute {\n    workspaces(first: 1) {\n      edges {\n        node {\n          id\n        }\n      }\n    }\n  }\n": typeof types.GetFirstWorkspaceFromWorkspacesRouteDocument;
-  "\n    query getCurrentUserFromAuthenticatedRoute {\n      currentUser {\n        id\n      }\n    }\n  ": typeof types.GetCurrentUserFromAuthenticatedRouteDocument;
   "\n  query getCurrentUserFromInviteRoute {\n    currentUser {\n      id\n      name\n      email\n    }\n  }\n": typeof types.GetCurrentUserFromInviteRouteDocument;
   "\n  query getWorkspaceMemberByTokenFromInviteRoute($token: String!) {\n    workspaceMemberByToken(token: $token) {\n      id\n      name\n      email\n      role\n      status\n      inviteExpiresAt\n    }\n  }\n": typeof types.GetWorkspaceMemberByTokenFromInviteRouteDocument;
   "\n  mutation acceptWorkspaceInviteFromInviteRoute(\n    $token: String!\n    $input: AcceptWorkspaceInviteInput\n  ) {\n    acceptWorkspaceInvite(token: $token, input: $input) {\n      workspaceMember {\n        id\n        name\n        role\n      }\n      workspaceId\n    }\n  }\n": typeof types.AcceptWorkspaceInviteFromInviteRouteDocument;
+  "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    conversations(notebookId: $notebookId, first: 50) {\n      edges {\n        node {\n          id\n          title\n        }\n      }\n    }\n  }\n": typeof types.GetConversationsForChatPanelDocument;
+  "\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n": typeof types.CreateConversationForChatPanelDocument;
 };
 const documents: Documents = {
   "\n  query getCurrentUserFromAuthenticatedRoute {\n    currentUser {\n      id\n    }\n  }\n":
@@ -93,6 +95,8 @@ const documents: Documents = {
     types.RemoveWorkspaceMemberFromMembersRouteDocument,
   "\n  mutation updateWorkspaceMemberStatusFromMembersRoute(\n    $id: ID!\n    $input: UpdateWorkspaceMemberInput!\n  ) {\n    updateWorkspaceMember(id: $id, input: $input) {\n      id\n      status\n    }\n  }\n":
     types.UpdateWorkspaceMemberStatusFromMembersRouteDocument,
+  "\n  query getNotebook($id: ID!) {\n    notebook(id: $id) {\n      id\n      title\n      description\n    }\n  }\n":
+    types.GetNotebookDocument,
   "\n  query getNotebooks(\n    $after: String\n    $before: String\n    $first: Int\n    $last: Int\n    $query: String\n  ) {\n    notebooks(\n      after: $after\n      before: $before\n      first: $first\n      last: $last\n      query: $query\n    ) {\n      edges {\n        node {\n          id\n          title\n          description\n          createdAt\n        }\n      }\n      pageInfo {\n        endCursor\n        hasNextPage\n        hasPreviousPage\n        startCursor\n      }\n    }\n  }\n":
     types.GetNotebooksDocument,
   "\n  mutation createNotebook($input: CreateNotebookInput!) {\n    createNotebook(input: $input) {\n      id\n      title\n      description\n      createdAt\n    }\n  }\n":
@@ -107,14 +111,16 @@ const documents: Documents = {
     types.CreateWorkspaceFromCreateWorkspaceRouteDocument,
   "\n  query getFirstWorkspaceFromWorkspacesRoute {\n    workspaces(first: 1) {\n      edges {\n        node {\n          id\n        }\n      }\n    }\n  }\n":
     types.GetFirstWorkspaceFromWorkspacesRouteDocument,
-  "\n    query getCurrentUserFromAuthenticatedRoute {\n      currentUser {\n        id\n      }\n    }\n  ":
-    types.GetCurrentUserFromAuthenticatedRouteDocument,
   "\n  query getCurrentUserFromInviteRoute {\n    currentUser {\n      id\n      name\n      email\n    }\n  }\n":
     types.GetCurrentUserFromInviteRouteDocument,
   "\n  query getWorkspaceMemberByTokenFromInviteRoute($token: String!) {\n    workspaceMemberByToken(token: $token) {\n      id\n      name\n      email\n      role\n      status\n      inviteExpiresAt\n    }\n  }\n":
     types.GetWorkspaceMemberByTokenFromInviteRouteDocument,
   "\n  mutation acceptWorkspaceInviteFromInviteRoute(\n    $token: String!\n    $input: AcceptWorkspaceInviteInput\n  ) {\n    acceptWorkspaceInvite(token: $token, input: $input) {\n      workspaceMember {\n        id\n        name\n        role\n      }\n      workspaceId\n    }\n  }\n":
     types.AcceptWorkspaceInviteFromInviteRouteDocument,
+  "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    conversations(notebookId: $notebookId, first: 50) {\n      edges {\n        node {\n          id\n          title\n        }\n      }\n    }\n  }\n":
+    types.GetConversationsForChatPanelDocument,
+  "\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n":
+    types.CreateConversationForChatPanelDocument,
 };
 
 /**
@@ -267,6 +273,12 @@ export function graphql(
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(
+  source: "\n  query getNotebook($id: ID!) {\n    notebook(id: $id) {\n      id\n      title\n      description\n    }\n  }\n",
+): (typeof documents)["\n  query getNotebook($id: ID!) {\n    notebook(id: $id) {\n      id\n      title\n      description\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(
   source: "\n  query getNotebooks(\n    $after: String\n    $before: String\n    $first: Int\n    $last: Int\n    $query: String\n  ) {\n    notebooks(\n      after: $after\n      before: $before\n      first: $first\n      last: $last\n      query: $query\n    ) {\n      edges {\n        node {\n          id\n          title\n          description\n          createdAt\n        }\n      }\n      pageInfo {\n        endCursor\n        hasNextPage\n        hasPreviousPage\n        startCursor\n      }\n    }\n  }\n",
 ): (typeof documents)["\n  query getNotebooks(\n    $after: String\n    $before: String\n    $first: Int\n    $last: Int\n    $query: String\n  ) {\n    notebooks(\n      after: $after\n      before: $before\n      first: $first\n      last: $last\n      query: $query\n    ) {\n      edges {\n        node {\n          id\n          title\n          description\n          createdAt\n        }\n      }\n      pageInfo {\n        endCursor\n        hasNextPage\n        hasPreviousPage\n        startCursor\n      }\n    }\n  }\n"];
 /**
@@ -309,12 +321,6 @@ export function graphql(
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(
-  source: "\n    query getCurrentUserFromAuthenticatedRoute {\n      currentUser {\n        id\n      }\n    }\n  ",
-): (typeof documents)["\n    query getCurrentUserFromAuthenticatedRoute {\n      currentUser {\n        id\n      }\n    }\n  "];
-/**
- * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
- */
-export function graphql(
   source: "\n  query getCurrentUserFromInviteRoute {\n    currentUser {\n      id\n      name\n      email\n    }\n  }\n",
 ): (typeof documents)["\n  query getCurrentUserFromInviteRoute {\n    currentUser {\n      id\n      name\n      email\n    }\n  }\n"];
 /**
@@ -329,6 +335,18 @@ export function graphql(
 export function graphql(
   source: "\n  mutation acceptWorkspaceInviteFromInviteRoute(\n    $token: String!\n    $input: AcceptWorkspaceInviteInput\n  ) {\n    acceptWorkspaceInvite(token: $token, input: $input) {\n      workspaceMember {\n        id\n        name\n        role\n      }\n      workspaceId\n    }\n  }\n",
 ): (typeof documents)["\n  mutation acceptWorkspaceInviteFromInviteRoute(\n    $token: String!\n    $input: AcceptWorkspaceInviteInput\n  ) {\n    acceptWorkspaceInvite(token: $token, input: $input) {\n      workspaceMember {\n        id\n        name\n        role\n      }\n      workspaceId\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(
+  source: "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    conversations(notebookId: $notebookId, first: 50) {\n      edges {\n        node {\n          id\n          title\n        }\n      }\n    }\n  }\n",
+): (typeof documents)["\n  query getConversationsForChatPanel($notebookId: ID!) {\n    conversations(notebookId: $notebookId, first: 50) {\n      edges {\n        node {\n          id\n          title\n        }\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(
+  source: "\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n",
+): (typeof documents)["\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

@@ -2,20 +2,20 @@ import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 import { graphql } from "@/gql";
 
 const GET_CURRENT_USER_FROM_AUTHENTICATED_ROUTE = graphql(`
-    query getCurrentUserFromAuthenticatedRoute {
-      currentUser {
-        id
-      }
+  query getCurrentUserFromAuthenticatedRoute {
+    currentUser {
+      id
     }
-  `);
-  
+  }
+`);
+
 export const Route = createFileRoute("/auth")({
   component: RouteComponent,
   beforeLoad: async ({ context: { apolloClient } }) => {
     const { data } = await apolloClient.query({
-        query: GET_CURRENT_USER_FROM_AUTHENTICATED_ROUTE,
-        fetchPolicy: "network-only",
-        errorPolicy: "all",
+      query: GET_CURRENT_USER_FROM_AUTHENTICATED_ROUTE,
+      fetchPolicy: "network-only",
+      errorPolicy: "all",
     });
 
     if (data?.currentUser) {
@@ -24,8 +24,8 @@ export const Route = createFileRoute("/auth")({
       });
     }
   },
-})
+});
 
 function RouteComponent() {
-  return <Outlet />
+  return <Outlet />;
 }

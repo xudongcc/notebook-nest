@@ -1,10 +1,7 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import Ansi from "ansi-to-react";
 import { CheckIcon, CopyIcon, TerminalIcon, Trash2Icon } from "lucide-react";
-import type { ComponentProps, HTMLAttributes } from "react";
 import {
   createContext,
   useCallback,
@@ -14,6 +11,9 @@ import {
   useRef,
   useState,
 } from "react";
+import type { ComponentProps, HTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface TerminalContextType {
   output: string;
@@ -37,8 +37,8 @@ export const TerminalHeader = ({
 }: TerminalHeaderProps) => (
   <div
     className={cn(
-      "flex items-center justify-between border-zinc-800 border-b px-4 py-2",
-      className
+      "flex items-center justify-between border-b border-zinc-800 px-4 py-2",
+      className,
     )}
     {...props}
   >
@@ -135,7 +135,7 @@ export const TerminalCopyButton = ({
     () => () => {
       window.clearTimeout(timeoutRef.current);
     },
-    []
+    [],
   );
 
   const Icon = isCopied ? CheckIcon : CopyIcon;
@@ -144,7 +144,7 @@ export const TerminalCopyButton = ({
     <Button
       className={cn(
         "size-7 shrink-0 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100",
-        className
+        className,
       )}
       onClick={copyToClipboard}
       size="icon"
@@ -173,7 +173,7 @@ export const TerminalClearButton = ({
     <Button
       className={cn(
         "size-7 shrink-0 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100",
-        className
+        className,
       )}
       onClick={onClear}
       size="icon"
@@ -205,13 +205,13 @@ export const TerminalContent = ({
     <div
       className={cn(
         "max-h-96 overflow-auto p-4 font-mono text-sm leading-relaxed",
-        className
+        className,
       )}
       ref={containerRef}
       {...props}
     >
       {children ?? (
-        <pre className="whitespace-pre-wrap break-words">
+        <pre className="break-words whitespace-pre-wrap">
           <Ansi>{output}</Ansi>
           {isStreaming && (
             <span className="ml-0.5 inline-block h-4 w-2 animate-pulse bg-zinc-100" />
@@ -240,7 +240,7 @@ export const Terminal = ({
 }: TerminalProps) => {
   const contextValue = useMemo(
     () => ({ autoScroll, isStreaming, onClear, output }),
-    [autoScroll, isStreaming, onClear, output]
+    [autoScroll, isStreaming, onClear, output],
   );
 
   return (
@@ -248,7 +248,7 @@ export const Terminal = ({
       <div
         className={cn(
           "flex flex-col overflow-hidden rounded-lg border bg-zinc-950 text-zinc-100",
-          className
+          className,
         )}
         {...props}
       >

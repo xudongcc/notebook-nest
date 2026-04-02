@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@apollo/client/react";
 import {
+  Link,
   createFileRoute,
   useLocation,
   useNavigate,
@@ -8,7 +9,6 @@ import {
 import { zodValidator } from "@tanstack/zod-adapter";
 import dayjs from "dayjs";
 import { toast } from "sonner";
-import { z } from "zod";
 import { pick } from "lodash";
 import { Page } from "@/components/fabric-ui/page";
 import { DataTable } from "@/components/fabric-ui/data-table";
@@ -21,7 +21,13 @@ import {
   getPreviousPageSearch,
 } from "@/lib/connection-search";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -100,18 +106,21 @@ function NotebooksComponent() {
     },
   });
 
-  const [createNotebook, { loading: createLoading }] = useMutation(CREATE_NOTEBOOK, {
-    onCompleted: () => {
-      setCreateOpen(false);
-      setNewTitle("");
-      setNewDescription("");
-      refetch();
-      toast.success("Notebook created successfully");
+  const [createNotebook, { loading: createLoading }] = useMutation(
+    CREATE_NOTEBOOK,
+    {
+      onCompleted: () => {
+        setCreateOpen(false);
+        setNewTitle("");
+        setNewDescription("");
+        refetch();
+        toast.success("Notebook created successfully");
+      },
+      onError: (error) => {
+        toast.error(error.message);
+      },
     },
-    onError: (error) => {
-      toast.error(error.message);
-    }
-  });
+  );
 
   const notebooks = data?.notebooks?.edges?.map((edge) => edge.node) ?? [];
   const pageInfo = data?.notebooks?.pageInfo;
@@ -130,17 +139,30 @@ function NotebooksComponent() {
           {
             accessorKey: "title",
             header: "Title",
-            cell: ({ row }) => <span className="font-medium">{row.original.title}</span>,
+            cell: ({ row }) => (
+              <Link
+                to="/workspaces/$workspaceId/notebooks/$notebookId"
+                params={{ workspaceId, notebookId: row.original.id }}
+                className="text-primary hover:text-primary/80 font-medium transition-colors hover:underline"
+              >
+                {row.original.title}
+              </Link>
+            ),
           },
           {
             accessorKey: "description",
             header: "Description",
-            cell: ({ row }) => <span className="text-muted-foreground">{row.original.description || "-"}</span>,
+            cell: ({ row }) => (
+              <span className="text-muted-foreground">
+                {row.original.description || "-"}
+              </span>
+            ),
           },
           {
             accessorKey: "createdAt",
             header: "Created At",
-            cell: ({ row }) => dayjs(row.original.createdAt).format("YYYY-MM-DD HH:mm"),
+            cell: ({ row }) =>
+              dayjs(row.original.createdAt).format("YYYY-MM-DD HH:mm"),
           },
         ]}
         data={notebooks}
@@ -188,12 +210,25 @@ function NotebooksComponent() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setCreateOpen(false)} disabled={createLoading}>
+            <Button
+              variant="outline"
+              onClick={() => setCreateOpen(false)}
+              disabled={createLoading}
+            >
               Cancel
             </Button>
-            <Button 
-              disabled={!newTitle || createLoading} 
-              onClick={() => createNotebook({ variables: { input: { title: newTitle, description: newDescription || undefined } } })}
+            <Button
+              disabled={!newTitle || createLoading}
+              onClick={() =>
+                createNotebook({
+                  variables: {
+                    input: {
+                      title: newTitle,
+                      description: newDescription || undefined,
+                    },
+                  },
+                })
+              }
             >
               Create
             </Button>
