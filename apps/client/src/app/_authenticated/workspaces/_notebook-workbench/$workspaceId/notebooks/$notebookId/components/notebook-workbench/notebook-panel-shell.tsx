@@ -20,7 +20,7 @@ export function NotebookPanelShell({
       )}
     >
       {label ? (
-        <header className="border-foreground/10 border-b px-4 py-3">
+        <header className="border-foreground/10 flex h-12 items-center border-b px-4">
           <p className="text-muted-foreground text-[11px] font-semibold tracking-[0.24em] uppercase">
             {label}
           </p>

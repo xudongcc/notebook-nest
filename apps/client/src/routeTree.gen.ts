@@ -23,10 +23,10 @@ import { Route as AuthenticatedWorkspacesWorkspaceIdSettingsPageRouteImport } fr
 import { Route as AuthenticatedWorkspacesWorkspaceIdNotebooksPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/notebooks/page'
 import { Route as AuthenticatedWorkspacesWorkspaceIdMembersPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/members/page'
 import { Route as AuthenticatedWorkspacesWorkspaceIdMemberGroupsPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/member-groups/page'
-import { Route as AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/notebooks/$notebookId/page'
 import { Route as AuthenticatedWorkspacesWorkspaceIdMembersMemberIdPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/members/$memberId/page'
 import { Route as AuthenticatedWorkspacesWorkspaceIdMemberGroupsCreatePageRouteImport } from './app/_authenticated/workspaces/$workspaceId/member-groups/create/page'
 import { Route as AuthenticatedWorkspacesWorkspaceIdMemberGroupsMemberGroupIdPageRouteImport } from './app/_authenticated/workspaces/$workspaceId/member-groups/$memberGroupId/page'
+import { Route as AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRouteImport } from './app/_authenticated/workspaces/_notebook-workbench/$workspaceId/notebooks/$notebookId/page'
 
 const AuthenticatedLayoutRoute = AuthenticatedLayoutRouteImport.update({
   id: '/_authenticated',
@@ -108,12 +108,6 @@ const AuthenticatedWorkspacesWorkspaceIdMemberGroupsPageRoute =
     getParentRoute: () =>
       AuthenticatedWorkspacesWorkspaceIdMemberGroupsLayoutRoute,
   } as any)
-const AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRoute =
-  AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRouteImport.update({
-    id: '/notebooks/$notebookId/',
-    path: '/notebooks/$notebookId/',
-    getParentRoute: () => AuthenticatedWorkspacesWorkspaceIdLayoutRoute,
-  } as any)
 const AuthenticatedWorkspacesWorkspaceIdMembersMemberIdPageRoute =
   AuthenticatedWorkspacesWorkspaceIdMembersMemberIdPageRouteImport.update({
     id: '/$memberId/',
@@ -136,6 +130,14 @@ const AuthenticatedWorkspacesWorkspaceIdMemberGroupsMemberGroupIdPageRoute =
         AuthenticatedWorkspacesWorkspaceIdMemberGroupsLayoutRoute,
     } as any,
   )
+const AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRoute =
+  AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRouteImport.update(
+    {
+      id: '/workspaces/_notebook-workbench/$workspaceId/notebooks/$notebookId/',
+      path: '/workspaces/$workspaceId/notebooks/$notebookId/',
+      getParentRoute: () => AuthenticatedLayoutRoute,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedPageRoute
@@ -154,7 +156,7 @@ export interface FileRoutesByFullPath {
   '/workspaces/$workspaceId/member-groups/$memberGroupId': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsMemberGroupIdPageRoute
   '/workspaces/$workspaceId/member-groups/create': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsCreatePageRoute
   '/workspaces/$workspaceId/members/$memberId': typeof AuthenticatedWorkspacesWorkspaceIdMembersMemberIdPageRoute
-  '/workspaces/$workspaceId/notebooks/$notebookId': typeof AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRoute
+  '/workspaces/$workspaceId/notebooks/$notebookId': typeof AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AuthenticatedPageRoute
@@ -170,7 +172,7 @@ export interface FileRoutesByTo {
   '/workspaces/$workspaceId/member-groups/$memberGroupId': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsMemberGroupIdPageRoute
   '/workspaces/$workspaceId/member-groups/create': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsCreatePageRoute
   '/workspaces/$workspaceId/members/$memberId': typeof AuthenticatedWorkspacesWorkspaceIdMembersMemberIdPageRoute
-  '/workspaces/$workspaceId/notebooks/$notebookId': typeof AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRoute
+  '/workspaces/$workspaceId/notebooks/$notebookId': typeof AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -191,7 +193,7 @@ export interface FileRoutesById {
   '/_authenticated/workspaces/$workspaceId/member-groups/$memberGroupId/': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsMemberGroupIdPageRoute
   '/_authenticated/workspaces/$workspaceId/member-groups/create/': typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsCreatePageRoute
   '/_authenticated/workspaces/$workspaceId/members/$memberId/': typeof AuthenticatedWorkspacesWorkspaceIdMembersMemberIdPageRoute
-  '/_authenticated/workspaces/$workspaceId/notebooks/$notebookId/': typeof AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRoute
+  '/_authenticated/workspaces/_notebook-workbench/$workspaceId/notebooks/$notebookId/': typeof AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -248,7 +250,7 @@ export interface FileRouteTypes {
     | '/_authenticated/workspaces/$workspaceId/member-groups/$memberGroupId/'
     | '/_authenticated/workspaces/$workspaceId/member-groups/create/'
     | '/_authenticated/workspaces/$workspaceId/members/$memberId/'
-    | '/_authenticated/workspaces/$workspaceId/notebooks/$notebookId/'
+    | '/_authenticated/workspaces/_notebook-workbench/$workspaceId/notebooks/$notebookId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -357,13 +359,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsPageRouteImport
       parentRoute: typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsLayoutRoute
     }
-    '/_authenticated/workspaces/$workspaceId/notebooks/$notebookId/': {
-      id: '/_authenticated/workspaces/$workspaceId/notebooks/$notebookId/'
-      path: '/notebooks/$notebookId'
-      fullPath: '/workspaces/$workspaceId/notebooks/$notebookId'
-      preLoaderRoute: typeof AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRouteImport
-      parentRoute: typeof AuthenticatedWorkspacesWorkspaceIdLayoutRoute
-    }
     '/_authenticated/workspaces/$workspaceId/members/$memberId/': {
       id: '/_authenticated/workspaces/$workspaceId/members/$memberId/'
       path: '/$memberId'
@@ -384,6 +379,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/workspaces/$workspaceId/member-groups/$memberGroupId'
       preLoaderRoute: typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsMemberGroupIdPageRouteImport
       parentRoute: typeof AuthenticatedWorkspacesWorkspaceIdMemberGroupsLayoutRoute
+    }
+    '/_authenticated/workspaces/_notebook-workbench/$workspaceId/notebooks/$notebookId/': {
+      id: '/_authenticated/workspaces/_notebook-workbench/$workspaceId/notebooks/$notebookId/'
+      path: '/workspaces/$workspaceId/notebooks/$notebookId'
+      fullPath: '/workspaces/$workspaceId/notebooks/$notebookId'
+      preLoaderRoute: typeof AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRouteImport
+      parentRoute: typeof AuthenticatedLayoutRoute
     }
   }
 }
@@ -433,7 +435,6 @@ interface AuthenticatedWorkspacesWorkspaceIdLayoutRouteChildren {
   AuthenticatedWorkspacesWorkspaceIdPageRoute: typeof AuthenticatedWorkspacesWorkspaceIdPageRoute
   AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute: typeof AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute
   AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute: typeof AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute
-  AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRoute: typeof AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRoute
 }
 
 const AuthenticatedWorkspacesWorkspaceIdLayoutRouteChildren: AuthenticatedWorkspacesWorkspaceIdLayoutRouteChildren =
@@ -448,8 +449,6 @@ const AuthenticatedWorkspacesWorkspaceIdLayoutRouteChildren: AuthenticatedWorksp
       AuthenticatedWorkspacesWorkspaceIdNotebooksPageRoute,
     AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute:
       AuthenticatedWorkspacesWorkspaceIdSettingsPageRoute,
-    AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRoute:
-      AuthenticatedWorkspacesWorkspaceIdNotebooksNotebookIdPageRoute,
   }
 
 const AuthenticatedWorkspacesWorkspaceIdLayoutRouteWithChildren =
@@ -462,6 +461,7 @@ interface AuthenticatedLayoutRouteChildren {
   AuthenticatedWorkspacesWorkspaceIdLayoutRoute: typeof AuthenticatedWorkspacesWorkspaceIdLayoutRouteWithChildren
   AuthenticatedWorkspacesPageRoute: typeof AuthenticatedWorkspacesPageRoute
   AuthenticatedWorkspacesCreatePageRoute: typeof AuthenticatedWorkspacesCreatePageRoute
+  AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRoute: typeof AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRoute
 }
 
 const AuthenticatedLayoutRouteChildren: AuthenticatedLayoutRouteChildren = {
@@ -471,6 +471,8 @@ const AuthenticatedLayoutRouteChildren: AuthenticatedLayoutRouteChildren = {
   AuthenticatedWorkspacesPageRoute: AuthenticatedWorkspacesPageRoute,
   AuthenticatedWorkspacesCreatePageRoute:
     AuthenticatedWorkspacesCreatePageRoute,
+  AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRoute:
+    AuthenticatedWorkspacesNotebookWorkbenchWorkspaceIdNotebooksNotebookIdPageRoute,
 }
 
 const AuthenticatedLayoutRouteWithChildren =

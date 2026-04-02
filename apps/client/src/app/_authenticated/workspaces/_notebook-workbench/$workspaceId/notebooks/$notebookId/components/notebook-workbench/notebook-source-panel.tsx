@@ -1,5 +1,5 @@
 import { FileStack, Globe, Plus } from "lucide-react";
-import { NotebookPanelShell } from "@/components/notebook-workbench/notebook-panel-shell";
+import { NotebookPanelShell } from "./notebook-panel-shell";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 export function NotebookSourcePanel() {

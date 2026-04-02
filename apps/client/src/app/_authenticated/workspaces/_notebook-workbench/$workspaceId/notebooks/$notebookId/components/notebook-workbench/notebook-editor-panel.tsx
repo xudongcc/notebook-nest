@@ -7,7 +7,7 @@ import {
   PlateContent,
   usePlateEditor,
 } from "platejs/react";
-import { NotebookPanelShell } from "@/components/notebook-workbench/notebook-panel-shell";
+import { NotebookPanelShell } from "./notebook-panel-shell";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 const initialValue = [

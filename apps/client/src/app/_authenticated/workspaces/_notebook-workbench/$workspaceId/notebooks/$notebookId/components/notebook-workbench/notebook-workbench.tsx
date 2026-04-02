@@ -1,7 +1,7 @@
-import { NotebookChatPanel } from "@/components/notebook-workbench/notebook-chat-panel";
-import { NotebookEditorPanel } from "@/components/notebook-workbench/notebook-editor-panel";
-import { NotebookSourcePanel } from "@/components/notebook-workbench/notebook-source-panel";
-import { NotebookWorkbenchHeader } from "@/components/notebook-workbench/notebook-workbench-header";
+import { NotebookChatPanel } from "./notebook-chat-panel";
+import { NotebookEditorPanel } from "./notebook-editor-panel";
+import { NotebookSourcePanel } from "./notebook-source-panel";
+import { NotebookWorkbenchHeader } from "./notebook-workbench-header";
 import {
   ResizableHandle,
   ResizablePanel,

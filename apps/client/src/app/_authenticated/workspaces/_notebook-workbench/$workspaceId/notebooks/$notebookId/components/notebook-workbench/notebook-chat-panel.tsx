@@ -5,6 +5,7 @@ import { DefaultChatTransport } from "ai";
 import { useChat } from "@ai-sdk/react";
 import { PaperclipIcon, PlusIcon } from "lucide-react";
 import { useMutation, useQuery } from "@apollo/client/react";
+import { Route } from "../../page";
 import type { ToolUIPart } from "ai";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +16,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { graphql } from "@/gql";
-import { Route } from "@/app/_authenticated/workspaces/$workspaceId/notebooks/$notebookId/page";
 
 import {
   PromptInput,
@@ -205,7 +205,7 @@ export function NotebookChatPanel({ notebookId }: NotebookChatPanelProps) {
     <div className="relative size-full min-h-0 flex-1">
       <div className="flex h-full min-h-0 flex-col">
         {/* Chat header area for conversation switching */}
-        <div className="flex items-center justify-between gap-2 border-b p-3">
+        <div className="flex h-12 items-center justify-between gap-2 border-b">
           {!loadingConversations &&
           (conversationData?.conversations?.edges?.length ?? 0) > 0 ? (
             <Select

@@ -2,7 +2,7 @@ import { useQuery } from "@apollo/client/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-adapter";
 import { z } from "zod";
-import { NotebookWorkbench } from "@/components/notebook-workbench";
+import { NotebookWorkbench } from "./components/notebook-workbench";
 import { graphql } from "@/gql";
 
 const GET_NOTEBOOK = graphql(`
@@ -16,7 +16,7 @@ const GET_NOTEBOOK = graphql(`
 `);
 
 export const Route = createFileRoute(
-  "/_authenticated/workspaces/$workspaceId/notebooks/$notebookId/",
+  "/_authenticated/workspaces/_notebook-workbench/$workspaceId/notebooks/$notebookId/",
 )({
   component: NotebookDetailComponent,
   validateSearch: zodValidator(

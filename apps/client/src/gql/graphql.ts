@@ -1035,20 +1035,6 @@ export type UpdateWorkspaceMemberStatusFromMembersRouteMutation = {
   } | null;
 };
 
-export type GetNotebookQueryVariables = Exact<{
-  id: Scalars["ID"]["input"];
-}>;
-
-export type GetNotebookQuery = {
-  __typename?: "Query";
-  notebook: {
-    __typename?: "Notebook";
-    id: string;
-    title: string;
-    description?: string | null;
-  };
-};
-
 export type GetNotebooksQueryVariables = Exact<{
   after?: InputMaybe<Scalars["String"]["input"]>;
   before?: InputMaybe<Scalars["String"]["input"]>;
@@ -1112,6 +1098,48 @@ export type DeleteWorkspaceFromSettingsRouteMutationVariables = Exact<{
 export type DeleteWorkspaceFromSettingsRouteMutation = {
   __typename?: "Mutation";
   deleteWorkspace: { __typename?: "Workspace"; id: string };
+};
+
+export type GetConversationsForChatPanelQueryVariables = Exact<{
+  notebookId: Scalars["ID"]["input"];
+}>;
+
+export type GetConversationsForChatPanelQuery = {
+  __typename?: "Query";
+  conversations: {
+    __typename?: "ConversationConnection";
+    edges: Array<{
+      __typename?: "ConversationEdge";
+      node: { __typename?: "Conversation"; id: string; title: string };
+    }>;
+  };
+};
+
+export type CreateConversationForChatPanelMutationVariables = Exact<{
+  input: CreateConversationInput;
+}>;
+
+export type CreateConversationForChatPanelMutation = {
+  __typename?: "Mutation";
+  createConversation: {
+    __typename?: "Conversation";
+    id: string;
+    title: string;
+  };
+};
+
+export type GetNotebookQueryVariables = Exact<{
+  id: Scalars["ID"]["input"];
+}>;
+
+export type GetNotebookQuery = {
+  __typename?: "Query";
+  notebook: {
+    __typename?: "Notebook";
+    id: string;
+    title: string;
+    description?: string | null;
+  };
 };
 
 export type CreateWorkspaceFromCreateWorkspaceFormMutationVariables = Exact<{
@@ -1189,34 +1217,6 @@ export type AcceptWorkspaceInviteFromInviteRouteMutation = {
       name: string;
       role: WorkspaceMemberRole;
     };
-  };
-};
-
-export type GetConversationsForChatPanelQueryVariables = Exact<{
-  notebookId: Scalars["ID"]["input"];
-}>;
-
-export type GetConversationsForChatPanelQuery = {
-  __typename?: "Query";
-  conversations: {
-    __typename?: "ConversationConnection";
-    edges: Array<{
-      __typename?: "ConversationEdge";
-      node: { __typename?: "Conversation"; id: string; title: string };
-    }>;
-  };
-};
-
-export type CreateConversationForChatPanelMutationVariables = Exact<{
-  input: CreateConversationInput;
-}>;
-
-export type CreateConversationForChatPanelMutation = {
-  __typename?: "Mutation";
-  createConversation: {
-    __typename?: "Conversation";
-    id: string;
-    title: string;
   };
 };
 
@@ -3179,53 +3179,6 @@ export const UpdateWorkspaceMemberStatusFromMembersRouteDocument = {
   UpdateWorkspaceMemberStatusFromMembersRouteMutation,
   UpdateWorkspaceMemberStatusFromMembersRouteMutationVariables
 >;
-export const GetNotebookDocument = {
-  kind: "Document",
-  definitions: [
-    {
-      kind: "OperationDefinition",
-      operation: "query",
-      name: { kind: "Name", value: "getNotebook" },
-      variableDefinitions: [
-        {
-          kind: "VariableDefinition",
-          variable: { kind: "Variable", name: { kind: "Name", value: "id" } },
-          type: {
-            kind: "NonNullType",
-            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } },
-          },
-        },
-      ],
-      selectionSet: {
-        kind: "SelectionSet",
-        selections: [
-          {
-            kind: "Field",
-            name: { kind: "Name", value: "notebook" },
-            arguments: [
-              {
-                kind: "Argument",
-                name: { kind: "Name", value: "id" },
-                value: {
-                  kind: "Variable",
-                  name: { kind: "Name", value: "id" },
-                },
-              },
-            ],
-            selectionSet: {
-              kind: "SelectionSet",
-              selections: [
-                { kind: "Field", name: { kind: "Name", value: "id" } },
-                { kind: "Field", name: { kind: "Name", value: "title" } },
-                { kind: "Field", name: { kind: "Name", value: "description" } },
-              ],
-            },
-          },
-        ],
-      },
-    },
-  ],
-} as unknown as DocumentNode<GetNotebookQuery, GetNotebookQueryVariables>;
 export const GetNotebooksDocument = {
   kind: "Document",
   definitions: [
@@ -3530,6 +3483,189 @@ export const DeleteWorkspaceFromSettingsRouteDocument = {
   DeleteWorkspaceFromSettingsRouteMutation,
   DeleteWorkspaceFromSettingsRouteMutationVariables
 >;
+export const GetConversationsForChatPanelDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "query",
+      name: { kind: "Name", value: "getConversationsForChatPanel" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "notebookId" },
+          },
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "conversations" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "notebookId" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "notebookId" },
+                },
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "first" },
+                value: { kind: "IntValue", value: "50" },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "edges" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "node" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "id" },
+                            },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "title" },
+                            },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<
+  GetConversationsForChatPanelQuery,
+  GetConversationsForChatPanelQueryVariables
+>;
+export const CreateConversationForChatPanelDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "mutation",
+      name: { kind: "Name", value: "createConversationForChatPanel" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "input" },
+          },
+          type: {
+            kind: "NonNullType",
+            type: {
+              kind: "NamedType",
+              name: { kind: "Name", value: "CreateConversationInput" },
+            },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "createConversation" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "input" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "input" },
+                },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                { kind: "Field", name: { kind: "Name", value: "id" } },
+                { kind: "Field", name: { kind: "Name", value: "title" } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<
+  CreateConversationForChatPanelMutation,
+  CreateConversationForChatPanelMutationVariables
+>;
+export const GetNotebookDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "query",
+      name: { kind: "Name", value: "getNotebook" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "id" } },
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "notebook" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "id" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "id" },
+                },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                { kind: "Field", name: { kind: "Name", value: "id" } },
+                { kind: "Field", name: { kind: "Name", value: "title" } },
+                { kind: "Field", name: { kind: "Name", value: "description" } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<GetNotebookQuery, GetNotebookQueryVariables>;
 export const CreateWorkspaceFromCreateWorkspaceFormDocument = {
   kind: "Document",
   definitions: [
@@ -3870,140 +4006,4 @@ export const AcceptWorkspaceInviteFromInviteRouteDocument = {
 } as unknown as DocumentNode<
   AcceptWorkspaceInviteFromInviteRouteMutation,
   AcceptWorkspaceInviteFromInviteRouteMutationVariables
->;
-export const GetConversationsForChatPanelDocument = {
-  kind: "Document",
-  definitions: [
-    {
-      kind: "OperationDefinition",
-      operation: "query",
-      name: { kind: "Name", value: "getConversationsForChatPanel" },
-      variableDefinitions: [
-        {
-          kind: "VariableDefinition",
-          variable: {
-            kind: "Variable",
-            name: { kind: "Name", value: "notebookId" },
-          },
-          type: {
-            kind: "NonNullType",
-            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } },
-          },
-        },
-      ],
-      selectionSet: {
-        kind: "SelectionSet",
-        selections: [
-          {
-            kind: "Field",
-            name: { kind: "Name", value: "conversations" },
-            arguments: [
-              {
-                kind: "Argument",
-                name: { kind: "Name", value: "notebookId" },
-                value: {
-                  kind: "Variable",
-                  name: { kind: "Name", value: "notebookId" },
-                },
-              },
-              {
-                kind: "Argument",
-                name: { kind: "Name", value: "first" },
-                value: { kind: "IntValue", value: "50" },
-              },
-            ],
-            selectionSet: {
-              kind: "SelectionSet",
-              selections: [
-                {
-                  kind: "Field",
-                  name: { kind: "Name", value: "edges" },
-                  selectionSet: {
-                    kind: "SelectionSet",
-                    selections: [
-                      {
-                        kind: "Field",
-                        name: { kind: "Name", value: "node" },
-                        selectionSet: {
-                          kind: "SelectionSet",
-                          selections: [
-                            {
-                              kind: "Field",
-                              name: { kind: "Name", value: "id" },
-                            },
-                            {
-                              kind: "Field",
-                              name: { kind: "Name", value: "title" },
-                            },
-                          ],
-                        },
-                      },
-                    ],
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-    },
-  ],
-} as unknown as DocumentNode<
-  GetConversationsForChatPanelQuery,
-  GetConversationsForChatPanelQueryVariables
->;
-export const CreateConversationForChatPanelDocument = {
-  kind: "Document",
-  definitions: [
-    {
-      kind: "OperationDefinition",
-      operation: "mutation",
-      name: { kind: "Name", value: "createConversationForChatPanel" },
-      variableDefinitions: [
-        {
-          kind: "VariableDefinition",
-          variable: {
-            kind: "Variable",
-            name: { kind: "Name", value: "input" },
-          },
-          type: {
-            kind: "NonNullType",
-            type: {
-              kind: "NamedType",
-              name: { kind: "Name", value: "CreateConversationInput" },
-            },
-          },
-        },
-      ],
-      selectionSet: {
-        kind: "SelectionSet",
-        selections: [
-          {
-            kind: "Field",
-            name: { kind: "Name", value: "createConversation" },
-            arguments: [
-              {
-                kind: "Argument",
-                name: { kind: "Name", value: "input" },
-                value: {
-                  kind: "Variable",
-                  name: { kind: "Name", value: "input" },
-                },
-              },
-            ],
-            selectionSet: {
-              kind: "SelectionSet",
-              selections: [
-                { kind: "Field", name: { kind: "Name", value: "id" } },
-                { kind: "Field", name: { kind: "Name", value: "title" } },
-              ],
-            },
-          },
-        ],
-      },
-    },
-  ],
-} as unknown as DocumentNode<
-  CreateConversationForChatPanelMutation,
-  CreateConversationForChatPanelMutationVariables
 >;
