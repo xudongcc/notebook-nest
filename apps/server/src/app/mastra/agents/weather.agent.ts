@@ -1,4 +1,4 @@
-import { OpenAIProvider } from '@ai-sdk/openai';
+import { OpenAICompatibleProvider } from '@ai-sdk/openai-compatible';
 import { Agent } from '@mastra/core/agent';
 import { createTool } from '@mastra/core/tools';
 import { Inject, Injectable } from '@nestjs/common';
@@ -31,7 +31,7 @@ interface WeatherResponse {
 export class WeatherAgent extends Agent {
   constructor(
     memory: MastraMemory,
-    @Inject(OPENAI_PROVIDER) openAIProvider: OpenAIProvider,
+    @Inject(OPENAI_PROVIDER) openai: OpenAICompatibleProvider,
   ) {
     super({
       id: 'weather-agent',
@@ -71,7 +71,7 @@ export class WeatherAgent extends Agent {
           },
         }),
       },
-      model: openAIProvider('gemini-3-flash-preview'),
+      model: openai('gemini-3-flash-preview'),
       memory,
     });
   }
