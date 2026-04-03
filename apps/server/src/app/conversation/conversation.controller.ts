@@ -6,14 +6,12 @@ import { Response } from 'express';
 
 import { MastraService } from '@/app/mastra/mastra.service';
 
-import { MastraMemory } from '../mastra/mastra.memory';
 import { ConversationService } from './conversation.service';
 
 @Controller('api/conversations')
 export class ConversationController {
   constructor(
     private readonly mastraService: MastraService,
-    private readonly mastraMemory: MastraMemory,
     private readonly conversationService: ConversationService,
   ) {}
 
@@ -22,11 +20,16 @@ export class ConversationController {
     const conversation =
       await this.conversationService.findOneOrFail(conversationId);
 
-    const result = await this.mastraMemory.recall({
+    const memory = await this.mastraService
+      .getAgentById('weatherAgent')
+      .getMemory();
+
+    const result = await memory?.recall({
       threadId: conversation.id,
       resourceId: conversation.notebook.id,
     });
-    return toAISdkV5Messages(result?.messages || []);
+
+    return toAISdkV5Messages(result?.messages ?? []);
   }
 
   @Post(':conversationId')
@@ -40,7 +43,7 @@ export class ConversationController {
 
     const stream = await handleChatStream({
       mastra: this.mastraService,
-      agentId: 'weatherAgent', // 使用 mastra 导出的 agent
+      agentId: 'weatherAgent',
       version: 'v6',
       params: {
         ...body,

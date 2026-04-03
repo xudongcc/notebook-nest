@@ -1,9 +1,10 @@
-import { createGoogleGenerativeAI } from '@ai-sdk/google';
+import { OpenAIProvider } from '@ai-sdk/openai';
 import { Agent } from '@mastra/core/agent';
 import { createTool } from '@mastra/core/tools';
-import { Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { Inject, Injectable } from '@nestjs/common';
 import z from 'zod';
+
+import { OPENAI_PROVIDER } from '@/app/ai-sdk/ai-sdk.module';
 
 import { MastraMemory } from '../mastra.memory';
 
@@ -28,7 +29,10 @@ interface WeatherResponse {
 
 @Injectable()
 export class WeatherAgent extends Agent {
-  constructor(configService: ConfigService, memory: MastraMemory) {
+  constructor(
+    memory: MastraMemory,
+    @Inject(OPENAI_PROVIDER) openAIProvider: OpenAIProvider,
+  ) {
     super({
       id: 'weather-agent',
       name: 'Weather Agent',
@@ -67,10 +71,7 @@ export class WeatherAgent extends Agent {
           },
         }),
       },
-      model: createGoogleGenerativeAI({
-        baseURL: configService.getOrThrow('GOOGLE_GENERATIVE_AI_BASE_URL'),
-        apiKey: configService.getOrThrow('GOOGLE_GENERATIVE_AI_API_KEY'),
-      })('gemini-3-flash-preview'),
+      model: openAIProvider('gemini-3-flash-preview'),
       memory,
     });
   }
