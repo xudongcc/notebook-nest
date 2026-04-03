@@ -6,10 +6,6 @@ import { Workspace } from '@/app/workspace/workspace.entity';
 import { CurrentWorkspace } from '@/common/decorators/current-workspace.decorator';
 import { Can, PermissionAction } from '@/lib/permission';
 
-import {
-  ConversationConnection,
-  ConversationConnectionArgs,
-} from './conversation.connection-definition';
 import { Conversation } from './conversation.entity';
 import { ConversationService } from './conversation.service';
 import { CreateConversationInput } from './inputs/create-conversation.input';
@@ -22,22 +18,6 @@ export class ConversationResolver {
     private readonly notebookService: NotebookService,
     private readonly cm: ConnectionManager,
   ) {}
-
-  @Can(PermissionAction.READ, Conversation)
-  @Query(() => ConversationConnection)
-  async conversations(
-    @CurrentWorkspace() workspace: Workspace,
-    @Args() args: ConversationConnectionArgs,
-    @Args({ name: 'notebookId', type: () => ID, nullable: true }) notebookId?: string,
-  ) {
-    const where: any = { workspace };
-    if (notebookId) {
-      where.notebook = { id: notebookId };
-    }
-    return await this.cm.find(ConversationConnection, args, {
-      where,
-    });
-  }
 
   @Can(PermissionAction.READ, Conversation)
   @Query(() => Conversation)

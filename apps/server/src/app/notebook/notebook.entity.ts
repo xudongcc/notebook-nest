@@ -12,6 +12,7 @@ import { Field, ID, ObjectType } from '@nest-boot/graphql';
 import { Sonyflake } from 'sonyflake-js';
 
 import { Conversation } from '@/app/conversation/conversation.entity';
+import { NotebookSource } from '@/app/notebook-source/notebook-source.entity';
 import { Workspace } from '@/app/workspace/workspace.entity';
 
 @ObjectType()
@@ -60,4 +61,7 @@ export class Notebook {
 
   @OneToMany(() => Conversation, (conversation) => conversation.notebook)
   conversations = new Collection<Conversation>(this);
+
+  @OneToMany(() => NotebookSource, (notebookSource) => notebookSource.notebook)
+  notebookSources = new Collection<NotebookSource>(this);
 }

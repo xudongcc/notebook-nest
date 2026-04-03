@@ -76,6 +76,12 @@ input CreateNotebookInput {
   title: String!
 }
 
+input CreateSourceInput {
+  content: String
+  type: SourceType!
+  url: String
+}
+
 input CreateWorkspaceInput {
   name: String!
 }
@@ -103,11 +109,13 @@ type Mutation {
   addWorkspaceMember(input: AddWorkspaceMemberInput!): WorkspaceMember!
   createConversation(input: CreateConversationInput!): Conversation!
   createNotebook(input: CreateNotebookInput!): Notebook!
+  createSource(input: CreateSourceInput!): Source!
   createWorkspace(input: CreateWorkspaceInput!): Workspace!
   createWorkspaceInvite(input: CreateWorkspaceInviteInput!): WorkspaceMember!
   createWorkspaceMemberGroup(input: CreateWorkspaceMemberGroupInput!): WorkspaceMemberGroup!
   deleteConversation(id: ID!): Conversation!
   deleteNotebook(id: ID!): Notebook!
+  deleteSource(id: ID!): Source!
   deleteWorkspace: Workspace!
   deleteWorkspaceMemberGroup(id: ID!): WorkspaceMemberGroup!
   removeMembersFromWorkspaceMemberGroup(id: ID!, memberIds: [ID!]!): WorkspaceMemberGroup!
@@ -121,10 +129,62 @@ type Mutation {
 }
 
 type Notebook {
+  conversations(
+    """Returns the elements that come after the specified cursor."""
+    after: String
+
+    """Returns the elements that come before the specified cursor."""
+    before: String
+
+    """Filter conversations using MongoDB query syntax."""
+    filter: ConversationFilter
+
+    """Returns up to the first `n` elements from the list."""
+    first: Int
+
+    """Returns up to the last `n` elements from the list."""
+    last: Int
+
+    """Ordering options for the returned conversations."""
+    orderBy: ConversationOrder
+
+    """
+    Apply one or multiple filters to the query.
+    Supported filter parameters:
+    `title`, `created_at`
+    """
+    query: String
+  ): ConversationConnection!
   createdAt: DateTime!
   deletedAt: DateTime
   description: String
   id: ID!
+  sources(
+    """Returns the elements that come after the specified cursor."""
+    after: String
+
+    """Returns the elements that come before the specified cursor."""
+    before: String
+
+    """Filter sources using MongoDB query syntax."""
+    filter: SourceFilter
+
+    """Returns up to the first `n` elements from the list."""
+    first: Int
+
+    """Returns up to the last `n` elements from the list."""
+    last: Int
+
+    """Ordering options for the returned sources."""
+    orderBy: SourceOrder
+
+    """
+    Apply one or multiple filters to the query.
+    Supported filter parameters:
+    `url`, `status`, `created_at`
+    """
+    query: String
+  ): SourceConnection!
   title: String!
   updatedAt: DateTime!
 }
@@ -193,33 +253,6 @@ type PageInfo {
 
 type Query {
   conversation(id: ID!): Conversation!
-  conversations(
-    """Returns the elements that come after the specified cursor."""
-    after: String
-
-    """Returns the elements that come before the specified cursor."""
-    before: String
-
-    """Filter conversations using MongoDB query syntax."""
-    filter: ConversationFilter
-
-    """Returns up to the first `n` elements from the list."""
-    first: Int
-
-    """Returns up to the last `n` elements from the list."""
-    last: Int
-    notebookId: ID
-
-    """Ordering options for the returned conversations."""
-    orderBy: ConversationOrder
-
-    """
-    Apply one or multiple filters to the query.
-    Supported filter parameters:
-    `title`, `created_at`
-    """
-    query: String
-  ): ConversationConnection!
   currentUser: User!
   currentWorkspace: Workspace!
   currentWorkspaceMember: WorkspaceMember!
@@ -250,6 +283,33 @@ type Query {
     """
     query: String
   ): NotebookConnection!
+  source(id: ID!): Source!
+  sources(
+    """Returns the elements that come after the specified cursor."""
+    after: String
+
+    """Returns the elements that come before the specified cursor."""
+    before: String
+
+    """Filter sources using MongoDB query syntax."""
+    filter: SourceFilter
+
+    """Returns up to the first `n` elements from the list."""
+    first: Int
+
+    """Returns up to the last `n` elements from the list."""
+    last: Int
+
+    """Ordering options for the returned sources."""
+    orderBy: SourceOrder
+
+    """
+    Apply one or multiple filters to the query.
+    Supported filter parameters:
+    `url`, `status`, `created_at`
+    """
+    query: String
+  ): SourceConnection!
   workspace(id: ID!): Workspace
   workspaceMember(id: ID!): WorkspaceMember
   workspaceMemberByToken(token: String!): WorkspaceMember
@@ -332,6 +392,98 @@ type Query {
     """
     query: String
   ): WorkspaceConnection!
+}
+
+type Source {
+  content: String
+  createdAt: DateTime!
+  id: ID!
+  notebooks(
+    """Returns the elements that come after the specified cursor."""
+    after: String
+
+    """Returns the elements that come before the specified cursor."""
+    before: String
+
+    """Filter notebooks using MongoDB query syntax."""
+    filter: NotebookFilter
+
+    """Returns up to the first `n` elements from the list."""
+    first: Int
+
+    """Returns up to the last `n` elements from the list."""
+    last: Int
+
+    """Ordering options for the returned notebooks."""
+    orderBy: NotebookOrder
+
+    """
+    Apply one or multiple filters to the query.
+    Supported filter parameters:
+    `title`, `created_at`
+    """
+    query: String
+  ): NotebookConnection!
+  status: SourceStatus!
+  type: SourceType!
+  updatedAt: DateTime!
+  url: String
+}
+
+type SourceConnection {
+  """A list of edges."""
+  edges: [SourceEdge!]!
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+
+  """Identifies the total count of items in the connection."""
+  totalCount: Int!
+}
+
+"""
+An auto-generated type which holds one Source and a cursor during pagination.
+"""
+type SourceEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of SourceEdge."""
+  node: Source!
+}
+
+"""
+A filter for Source that accepts MongoDB query syntax.
+Supported fields: url, status, created_at
+"""
+scalar SourceFilter
+
+"""Ordering options for source connections"""
+input SourceOrder {
+  """The ordering direction."""
+  direction: OrderDirection!
+
+  """The field to order sources by."""
+  field: SourceOrderField!
+}
+
+"""Properties by which source connections can be ordered."""
+enum SourceOrderField {
+  CREATED_AT
+  ID
+}
+
+enum SourceStatus {
+  COMPLETED
+  FAILED
+  PROCESSING
+  WAITING
+}
+
+enum SourceType {
+  HTML
+  MARKDOWN
+  TEXT
 }
 
 input UpdateConversationInput {

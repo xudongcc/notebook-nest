@@ -3,7 +3,9 @@ import { ConnectionBuilder } from '@nest-boot/graphql-connection';
 
 import { Conversation } from './conversation.entity';
 
-export const { Connection, ConnectionArgs } = new ConnectionBuilder(Conversation)
+export const { Connection, ConnectionArgs } = new ConnectionBuilder(
+  Conversation,
+)
   .addField({
     field: 'title',
     searchable: true,

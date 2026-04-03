@@ -52,11 +52,14 @@ type NotebookChatPanelProps = {
 
 const GET_CONVERSATIONS = graphql(`
   query getConversationsForChatPanel($notebookId: ID!) {
-    conversations(notebookId: $notebookId, first: 50) {
-      edges {
-        node {
-          id
-          title
+    notebook(id: $notebookId) {
+      id
+      conversations(first: 50) {
+        edges {
+          node {
+            id
+            title
+          }
         }
       }
     }
@@ -159,7 +162,7 @@ export function NotebookChatPanel({ notebookId }: NotebookChatPanelProps) {
 
   useEffect(() => {
     if (!loadingConversations && conversationData && !conversationId) {
-      const edges = conversationData?.conversations?.edges || [];
+      const edges = conversationData?.notebook?.conversations?.edges || [];
       if (edges.length > 0) {
         // Default to the last one (first in the list assuming DESC sort, or just edges[0])
         navigate({
@@ -207,7 +210,7 @@ export function NotebookChatPanel({ notebookId }: NotebookChatPanelProps) {
         {/* Chat header area for conversation switching */}
         <div className="flex h-12 items-center justify-between gap-2 border-b">
           {!loadingConversations &&
-          (conversationData?.conversations?.edges?.length ?? 0) > 0 ? (
+          (conversationData?.notebook?.conversations?.edges?.length ?? 0) > 0 ? (
             <Select
               value={conversationId || ""}
               onValueChange={(val) => {
@@ -225,7 +228,7 @@ export function NotebookChatPanel({ notebookId }: NotebookChatPanelProps) {
                 <SelectValue placeholder="Select conversation" />
               </SelectTrigger>
               <SelectContent>
-                {conversationData?.conversations?.edges?.map((edge) => (
+                {conversationData?.notebook?.conversations?.edges?.map((edge) => (
                   <SelectItem key={edge.node.id} value={edge.node.id}>
                     {edge.node.title || "New Conversation"}
                   </SelectItem>

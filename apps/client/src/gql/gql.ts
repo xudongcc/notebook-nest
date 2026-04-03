@@ -40,7 +40,7 @@ type Documents = {
   "\n  mutation createNotebook($input: CreateNotebookInput!) {\n    createNotebook(input: $input) {\n      id\n      title\n      description\n      createdAt\n    }\n  }\n": typeof types.CreateNotebookDocument;
   "\n  mutation updateWorkspaceFromSettingsRoute($input: UpdateWorkspaceInput!) {\n    updateWorkspace(input: $input) {\n      id\n      name\n    }\n  }\n": typeof types.UpdateWorkspaceFromSettingsRouteDocument;
   "\n  mutation deleteWorkspaceFromSettingsRoute {\n    deleteWorkspace {\n      id\n    }\n  }\n": typeof types.DeleteWorkspaceFromSettingsRouteDocument;
-  "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    conversations(notebookId: $notebookId, first: 50) {\n      edges {\n        node {\n          id\n          title\n        }\n      }\n    }\n  }\n": typeof types.GetConversationsForChatPanelDocument;
+  "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    notebook(id: $notebookId) {\n      id\n      conversations(first: 50) {\n        edges {\n          node {\n            id\n            title\n          }\n        }\n      }\n    }\n  }\n": typeof types.GetConversationsForChatPanelDocument;
   "\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n": typeof types.CreateConversationForChatPanelDocument;
   "\n  query getNotebook($id: ID!) {\n    notebook(id: $id) {\n      id\n      title\n      description\n    }\n  }\n": typeof types.GetNotebookDocument;
   "\n  mutation createWorkspaceFromCreateWorkspaceForm(\n    $input: CreateWorkspaceInput!\n  ) {\n    createWorkspace(input: $input) {\n      id\n    }\n  }\n": typeof types.CreateWorkspaceFromCreateWorkspaceFormDocument;
@@ -103,7 +103,7 @@ const documents: Documents = {
     types.UpdateWorkspaceFromSettingsRouteDocument,
   "\n  mutation deleteWorkspaceFromSettingsRoute {\n    deleteWorkspace {\n      id\n    }\n  }\n":
     types.DeleteWorkspaceFromSettingsRouteDocument,
-  "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    conversations(notebookId: $notebookId, first: 50) {\n      edges {\n        node {\n          id\n          title\n        }\n      }\n    }\n  }\n":
+  "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    notebook(id: $notebookId) {\n      id\n      conversations(first: 50) {\n        edges {\n          node {\n            id\n            title\n          }\n        }\n      }\n    }\n  }\n":
     types.GetConversationsForChatPanelDocument,
   "\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n":
     types.CreateConversationForChatPanelDocument,
@@ -297,8 +297,8 @@ export function graphql(
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(
-  source: "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    conversations(notebookId: $notebookId, first: 50) {\n      edges {\n        node {\n          id\n          title\n        }\n      }\n    }\n  }\n",
-): (typeof documents)["\n  query getConversationsForChatPanel($notebookId: ID!) {\n    conversations(notebookId: $notebookId, first: 50) {\n      edges {\n        node {\n          id\n          title\n        }\n      }\n    }\n  }\n"];
+  source: "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    notebook(id: $notebookId) {\n      id\n      conversations(first: 50) {\n        edges {\n          node {\n            id\n            title\n          }\n        }\n      }\n    }\n  }\n",
+): (typeof documents)["\n  query getConversationsForChatPanel($notebookId: ID!) {\n    notebook(id: $notebookId) {\n      id\n      conversations(first: 50) {\n        edges {\n          node {\n            id\n            title\n          }\n        }\n      }\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

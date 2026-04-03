@@ -1,6 +1,22 @@
-import { Args, ID, Mutation, Query, Resolver } from '@nest-boot/graphql';
+import {
+  Args,
+  ID,
+  Mutation,
+  Parent,
+  Query,
+  ResolveField,
+  Resolver,
+} from '@nest-boot/graphql';
 import { ConnectionManager } from '@nest-boot/graphql-connection';
 
+import {
+  ConversationConnection,
+  ConversationConnectionArgs,
+} from '@/app/conversation/conversation.connection-definition';
+import {
+  SourceConnection,
+  SourceConnectionArgs,
+} from '@/app/source/source.connection-definition';
 import { Workspace } from '@/app/workspace/workspace.entity';
 import { CurrentWorkspace } from '@/common/decorators/current-workspace.decorator';
 import { Can, PermissionAction } from '@/lib/permission';
@@ -59,7 +75,10 @@ export class NotebookResolver {
     @Args('id', { type: () => ID }) id: string,
     @Args('input') input: UpdateNotebookInput,
   ): Promise<Notebook> {
-    const notebook = await this.notebookService.findOneOrFail({ id, workspace });
+    const notebook = await this.notebookService.findOneOrFail({
+      id,
+      workspace,
+    });
     return await this.notebookService.update(notebook, input);
   }
 
@@ -69,9 +88,38 @@ export class NotebookResolver {
     @CurrentWorkspace() workspace: Workspace,
     @Args('id', { type: () => ID }) id: string,
   ): Promise<Notebook> {
-    const notebook = await this.notebookService.findOneOrFail({ id, workspace });
+    const notebook = await this.notebookService.findOneOrFail({
+      id,
+      workspace,
+    });
     return await this.notebookService.update(notebook, {
       deletedAt: new Date(),
+    });
+  }
+
+  @ResolveField(() => ConversationConnection)
+  async conversations(
+    @Parent() notebook: Notebook,
+    @Args() args: ConversationConnectionArgs,
+  ) {
+    return await this.cm.find(ConversationConnection, args, {
+      where: {
+        notebook,
+      },
+    });
+  }
+
+  @ResolveField(() => SourceConnection)
+  async sources(
+    @Parent() notebook: Notebook,
+    @Args() args: SourceConnectionArgs,
+  ) {
+    return await this.cm.find(SourceConnection, args, {
+      where: {
+        notebookSources: {
+          notebook,
+        },
+      },
     });
   }
 }

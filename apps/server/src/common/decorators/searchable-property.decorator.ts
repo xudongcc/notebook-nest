@@ -1,8 +1,9 @@
 import { Property, PropertyOptions } from '@mikro-orm/core';
 import { pick } from 'lodash';
 
-export interface SearchablePropertyOptions<T extends object>
-  extends PropertyOptions<T> {
+export interface SearchablePropertyOptions<
+  T extends object,
+> extends PropertyOptions<T> {
   properties: (keyof T)[];
 }
 

@@ -9,7 +9,11 @@ import {
   Resolver,
 } from '@nest-boot/graphql';
 import { ConnectionManager } from '@nest-boot/graphql-connection';
-import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common';
 
 import { User } from '@/app/user/user.entity';
 import { UserService } from '@/app/user/user.service';
@@ -95,10 +99,10 @@ export class WorkspaceMemberResolver {
     // 如果搜不到邀请信息，则说明两种情况：
     // 1. 邀请链接不存在；2. user_id 已经不为空且不等于当前用户，被 RLS 过滤掉了
     // 此时直接视为邀请链接已被使用或已过期
-    if(!member){
+    if (!member) {
       throw new BadRequestException('邀请链接已被使用或已过期');
     }
-    
+
     return member;
   }
 

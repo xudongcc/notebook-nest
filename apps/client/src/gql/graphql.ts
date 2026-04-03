@@ -40,6 +40,11 @@ export type Scalars = {
    */
   NotebookFilter: { input: any; output: any };
   /**
+   * A filter for Source that accepts MongoDB query syntax.
+   * Supported fields: url, status, created_at
+   */
+  SourceFilter: { input: any; output: any };
+  /**
    * A filter for Workspace that accepts MongoDB query syntax.
    * Supported fields: name, created_at
    */
@@ -122,6 +127,12 @@ export type CreateNotebookInput = {
   title: Scalars["String"]["input"];
 };
 
+export type CreateSourceInput = {
+  content?: InputMaybe<Scalars["String"]["input"]>;
+  type: SourceType;
+  url?: InputMaybe<Scalars["String"]["input"]>;
+};
+
 export type CreateWorkspaceInput = {
   name: Scalars["String"]["input"];
 };
@@ -145,11 +156,13 @@ export type Mutation = {
   addWorkspaceMember: WorkspaceMember;
   createConversation: Conversation;
   createNotebook: Notebook;
+  createSource: Source;
   createWorkspace: Workspace;
   createWorkspaceInvite: WorkspaceMember;
   createWorkspaceMemberGroup: WorkspaceMemberGroup;
   deleteConversation: Conversation;
   deleteNotebook: Notebook;
+  deleteSource: Source;
   deleteWorkspace: Workspace;
   deleteWorkspaceMemberGroup: WorkspaceMemberGroup;
   removeMembersFromWorkspaceMemberGroup: WorkspaceMemberGroup;
@@ -185,6 +198,10 @@ export type MutationCreateNotebookArgs = {
   input: CreateNotebookInput;
 };
 
+export type MutationCreateSourceArgs = {
+  input: CreateSourceInput;
+};
+
 export type MutationCreateWorkspaceArgs = {
   input: CreateWorkspaceInput;
 };
@@ -202,6 +219,10 @@ export type MutationDeleteConversationArgs = {
 };
 
 export type MutationDeleteNotebookArgs = {
+  id: Scalars["ID"]["input"];
+};
+
+export type MutationDeleteSourceArgs = {
   id: Scalars["ID"]["input"];
 };
 
@@ -244,12 +265,34 @@ export type MutationUpdateWorkspaceMemberGroupArgs = {
 
 export type Notebook = {
   __typename?: "Notebook";
+  conversations: ConversationConnection;
   createdAt: Scalars["DateTime"]["output"];
   deletedAt?: Maybe<Scalars["DateTime"]["output"]>;
   description?: Maybe<Scalars["String"]["output"]>;
   id: Scalars["ID"]["output"];
+  sources: SourceConnection;
   title: Scalars["String"]["output"];
   updatedAt: Scalars["DateTime"]["output"];
+};
+
+export type NotebookConversationsArgs = {
+  after?: InputMaybe<Scalars["String"]["input"]>;
+  before?: InputMaybe<Scalars["String"]["input"]>;
+  filter?: InputMaybe<Scalars["ConversationFilter"]["input"]>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  last?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<ConversationOrder>;
+  query?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export type NotebookSourcesArgs = {
+  after?: InputMaybe<Scalars["String"]["input"]>;
+  before?: InputMaybe<Scalars["String"]["input"]>;
+  filter?: InputMaybe<Scalars["SourceFilter"]["input"]>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  last?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SourceOrder>;
+  query?: InputMaybe<Scalars["String"]["input"]>;
 };
 
 export type NotebookConnection = {
@@ -304,12 +347,13 @@ export type PageInfo = {
 export type Query = {
   __typename?: "Query";
   conversation: Conversation;
-  conversations: ConversationConnection;
   currentUser: User;
   currentWorkspace: Workspace;
   currentWorkspaceMember: WorkspaceMember;
   notebook: Notebook;
   notebooks: NotebookConnection;
+  source: Source;
+  sources: SourceConnection;
   workspace?: Maybe<Workspace>;
   workspaceMember?: Maybe<WorkspaceMember>;
   workspaceMemberByToken?: Maybe<WorkspaceMember>;
@@ -323,17 +367,6 @@ export type QueryConversationArgs = {
   id: Scalars["ID"]["input"];
 };
 
-export type QueryConversationsArgs = {
-  after?: InputMaybe<Scalars["String"]["input"]>;
-  before?: InputMaybe<Scalars["String"]["input"]>;
-  filter?: InputMaybe<Scalars["ConversationFilter"]["input"]>;
-  first?: InputMaybe<Scalars["Int"]["input"]>;
-  last?: InputMaybe<Scalars["Int"]["input"]>;
-  notebookId?: InputMaybe<Scalars["ID"]["input"]>;
-  orderBy?: InputMaybe<ConversationOrder>;
-  query?: InputMaybe<Scalars["String"]["input"]>;
-};
-
 export type QueryNotebookArgs = {
   id: Scalars["ID"]["input"];
 };
@@ -345,6 +378,20 @@ export type QueryNotebooksArgs = {
   first?: InputMaybe<Scalars["Int"]["input"]>;
   last?: InputMaybe<Scalars["Int"]["input"]>;
   orderBy?: InputMaybe<NotebookOrder>;
+  query?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export type QuerySourceArgs = {
+  id: Scalars["ID"]["input"];
+};
+
+export type QuerySourcesArgs = {
+  after?: InputMaybe<Scalars["String"]["input"]>;
+  before?: InputMaybe<Scalars["String"]["input"]>;
+  filter?: InputMaybe<Scalars["SourceFilter"]["input"]>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  last?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SourceOrder>;
   query?: InputMaybe<Scalars["String"]["input"]>;
 };
 
@@ -393,6 +440,74 @@ export type QueryWorkspacesArgs = {
   orderBy?: InputMaybe<WorkspaceOrder>;
   query?: InputMaybe<Scalars["String"]["input"]>;
 };
+
+export type Source = {
+  __typename?: "Source";
+  content?: Maybe<Scalars["String"]["output"]>;
+  createdAt: Scalars["DateTime"]["output"];
+  id: Scalars["ID"]["output"];
+  notebooks: NotebookConnection;
+  status: SourceStatus;
+  type: SourceType;
+  updatedAt: Scalars["DateTime"]["output"];
+  url?: Maybe<Scalars["String"]["output"]>;
+};
+
+export type SourceNotebooksArgs = {
+  after?: InputMaybe<Scalars["String"]["input"]>;
+  before?: InputMaybe<Scalars["String"]["input"]>;
+  filter?: InputMaybe<Scalars["NotebookFilter"]["input"]>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  last?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<NotebookOrder>;
+  query?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export type SourceConnection = {
+  __typename?: "SourceConnection";
+  /** A list of edges. */
+  edges: Array<SourceEdge>;
+  /** Information to aid in pagination. */
+  pageInfo: PageInfo;
+  /** Identifies the total count of items in the connection. */
+  totalCount: Scalars["Int"]["output"];
+};
+
+/** An auto-generated type which holds one Source and a cursor during pagination. */
+export type SourceEdge = {
+  __typename?: "SourceEdge";
+  /** A cursor for use in pagination. */
+  cursor: Scalars["String"]["output"];
+  /** The item at the end of SourceEdge. */
+  node: Source;
+};
+
+/** Ordering options for source connections */
+export type SourceOrder = {
+  /** The ordering direction. */
+  direction: OrderDirection;
+  /** The field to order sources by. */
+  field: SourceOrderField;
+};
+
+/** Properties by which source connections can be ordered. */
+export enum SourceOrderField {
+  CREATED_AT = "CREATED_AT",
+  ID = "ID",
+}
+
+export enum SourceStatus {
+  COMPLETED = "COMPLETED",
+  FAILED = "FAILED",
+  PROCESSING = "PROCESSING",
+  WAITING = "WAITING",
+}
+
+export enum SourceType {
+  HTML = "HTML",
+  MARKDOWN = "MARKDOWN",
+  TEXT = "TEXT",
+}
 
 export type UpdateConversationInput = {
   title?: InputMaybe<Scalars["String"]["input"]>;
@@ -1106,12 +1221,16 @@ export type GetConversationsForChatPanelQueryVariables = Exact<{
 
 export type GetConversationsForChatPanelQuery = {
   __typename?: "Query";
-  conversations: {
-    __typename?: "ConversationConnection";
-    edges: Array<{
-      __typename?: "ConversationEdge";
-      node: { __typename?: "Conversation"; id: string; title: string };
-    }>;
+  notebook: {
+    __typename?: "Notebook";
+    id: string;
+    conversations: {
+      __typename?: "ConversationConnection";
+      edges: Array<{
+        __typename?: "ConversationEdge";
+        node: { __typename?: "Conversation"; id: string; title: string };
+      }>;
+    };
   };
 };
 
@@ -3508,44 +3627,56 @@ export const GetConversationsForChatPanelDocument = {
         selections: [
           {
             kind: "Field",
-            name: { kind: "Name", value: "conversations" },
+            name: { kind: "Name", value: "notebook" },
             arguments: [
               {
                 kind: "Argument",
-                name: { kind: "Name", value: "notebookId" },
+                name: { kind: "Name", value: "id" },
                 value: {
                   kind: "Variable",
                   name: { kind: "Name", value: "notebookId" },
                 },
               },
-              {
-                kind: "Argument",
-                name: { kind: "Name", value: "first" },
-                value: { kind: "IntValue", value: "50" },
-              },
             ],
             selectionSet: {
               kind: "SelectionSet",
               selections: [
+                { kind: "Field", name: { kind: "Name", value: "id" } },
                 {
                   kind: "Field",
-                  name: { kind: "Name", value: "edges" },
+                  name: { kind: "Name", value: "conversations" },
+                  arguments: [
+                    {
+                      kind: "Argument",
+                      name: { kind: "Name", value: "first" },
+                      value: { kind: "IntValue", value: "50" },
+                    },
+                  ],
                   selectionSet: {
                     kind: "SelectionSet",
                     selections: [
                       {
                         kind: "Field",
-                        name: { kind: "Name", value: "node" },
+                        name: { kind: "Name", value: "edges" },
                         selectionSet: {
                           kind: "SelectionSet",
                           selections: [
                             {
                               kind: "Field",
-                              name: { kind: "Name", value: "id" },
-                            },
-                            {
-                              kind: "Field",
-                              name: { kind: "Name", value: "title" },
+                              name: { kind: "Name", value: "node" },
+                              selectionSet: {
+                                kind: "SelectionSet",
+                                selections: [
+                                  {
+                                    kind: "Field",
+                                    name: { kind: "Name", value: "id" },
+                                  },
+                                  {
+                                    kind: "Field",
+                                    name: { kind: "Name", value: "title" },
+                                  },
+                                ],
+                              },
                             },
                           ],
                         },
