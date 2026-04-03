@@ -16,6 +16,7 @@ description: Best practices for using `@nest-boot/mikro-orm` EntityService to si
 
 ## 参考文档
 
+- [MikroOrm 模块安装与配置指南](references/install.md) - 详解工程初始化或者接入时如何安装 `@nest-boot/mikro-orm` 及其事务护卫队，并在全局公共模块实现最清爽的零配置注册。
 - [EntityService 运用与最佳实践标准](references/entity-service.md) - 这是这份规范极其细致的代码层剖析，直观明了指出了应当抛弃的废代码模型以及详尽的强悍方法矩阵图（如 `create`, `findOneOrFail`, 以及流式处理块的 `chunkById` 详解）。
 - [Entity 实体字段抽象守则](references/entity.md) - 详解在 MikroORM 的层级下如何处理具备有限集业务意图字段（比如 `status`, `type`），强硬约束并切断松散字符串映射。
 - [MikroORM 迁移 (Migration) 命令指南](references/migration.md) - 详解基于 `pnpm mikro-orm migration:*` 构建的体系里该如何规范使用差异比对、创建迁移记录和正确安全的执行 `up/down` 回滚。
