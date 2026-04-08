@@ -1,11 +1,11 @@
-import { OpenAICompatibleProvider } from '@ai-sdk/openai-compatible';
+import { GoogleGenerativeAIProvider } from '@ai-sdk/google';
 import { Agent } from '@mastra/core/agent';
 import { createTool } from '@mastra/core/tools';
 import { Logger } from '@nest-boot/logger';
 import { Inject, Injectable } from '@nestjs/common';
 import z from 'zod';
 
-import { OPENAI_PROVIDER } from '@/app/ai-sdk/ai-sdk.module';
+import { GOOGLE_PROVIDER } from '@/app/ai-sdk/ai-sdk.module';
 import { Notebook } from '@/app/notebook/notebook.entity';
 import { NotebookService } from '@/app/notebook/notebook.service';
 import { SourceType } from '@/app/source/enums/source-type.enum';
@@ -26,8 +26,8 @@ const addSourceToolOutputSchema = z.object({
 export class NotebookAgent extends Agent {
   constructor(
     private readonly memory: MastraMemory,
-    @Inject(OPENAI_PROVIDER)
-    private readonly openai: OpenAICompatibleProvider,
+    @Inject(GOOGLE_PROVIDER)
+    private readonly google: GoogleGenerativeAIProvider,
     private readonly $logger: Logger,
     private readonly sourceService: SourceService,
     private readonly notebookService: NotebookService,
@@ -77,7 +77,7 @@ export class NotebookAgent extends Agent {
           },
         }),
       },
-      model: openai('gemini-3-flash-preview'),
+      model: google('gemini-3-flash-preview'),
       memory,
     });
   }
