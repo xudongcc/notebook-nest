@@ -47,7 +47,7 @@ export class SourceResolver {
   @Can(PermissionAction.CREATE, Source)
   @Mutation(() => Source)
   async createSource(@Args('input') input: CreateSourceInput): Promise<Source> {
-    return await this.sourceService.createSource(input);
+    return await this.sourceService.create(input);
   }
 
   @Can(PermissionAction.DELETE, Source)

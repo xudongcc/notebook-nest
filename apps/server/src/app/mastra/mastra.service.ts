@@ -7,14 +7,22 @@ import {
 } from '@mastra/observability';
 import { Injectable } from '@nestjs/common';
 
-import { WeatherAgent } from './agents/weather.agent';
+import { NotebookAgent } from './agents/notebook.agent';
 import { MastraStorage } from './mastra.storage';
+import { SourceProcessWorkflowProvider } from './workflows/source-process.workflow';
 
 @Injectable()
 export class MastraService extends Mastra {
-  constructor(storage: MastraStorage, weatherAgent: WeatherAgent) {
+  constructor(
+    storage: MastraStorage,
+    notebookAgent: NotebookAgent,
+    sourceProcessWorkflowProvider: SourceProcessWorkflowProvider,
+  ) {
+    const sourceProcessWorkflow = sourceProcessWorkflowProvider.workflow;
+
     super({
-      agents: { weatherAgent },
+      agents: { notebookAgent },
+      workflows: { sourceProcessWorkflow },
       storage,
       logger: new PinoLogger({
         name: 'Mastra',

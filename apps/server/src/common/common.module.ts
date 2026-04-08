@@ -1,4 +1,5 @@
 import { AuthGuard } from '@nest-boot/auth';
+import { BullModule } from '@nest-boot/bullmq';
 import { GraphQLModule } from '@nest-boot/graphql';
 import { GraphQLConnectionModule } from '@nest-boot/graphql-connection';
 import { LoggerModule } from '@nest-boot/logger';
@@ -33,6 +34,7 @@ const ServeStaticDynamicModule = ServeStaticModule.forRoot({
     LoggerModule,
     PermissionModule,
     ServeStaticDynamicModule,
+    BullModule,
   ],
   providers: [
     {

@@ -24,7 +24,7 @@ export function NotebookWorkbench({
 
         <ResizablePanelGroup orientation="horizontal" className="min-h-0">
           <ResizablePanel defaultSize="25%" minSize="320px">
-            <NotebookSourcePanel />
+            <NotebookSourcePanel notebookId={notebookId} />
           </ResizablePanel>
 
           <ResizableHandle withHandle />

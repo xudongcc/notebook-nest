@@ -7,6 +7,8 @@ export class Migration20260106073856 extends Migration {
     this.addSql(
       `CREATE EXTENSION IF NOT EXISTS pg_jieba WITH SCHEMA extensions;`,
     );
+
+    this.addSql(`CREATE EXTENSION IF NOT EXISTS vector;`);
   }
 
   override async down(): Promise<void> {}

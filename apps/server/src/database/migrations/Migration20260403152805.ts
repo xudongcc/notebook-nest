@@ -1,8 +1,18 @@
 import { Migration } from '@mikro-orm/migrations';
 
-export class Migration20260402144428 extends Migration {
+export class Migration20260403152805 extends Migration {
 
   override async up(): Promise<void> {
+    this.addSql(`create table "source" ("id" bigserial primary key, "type" text check ("type" in ('TEXT', 'HTML', 'MARKDOWN')) not null default 'TEXT', "url" text null, "title" text null, "content" text null, "status" text check ("status" in ('WAITING', 'PROCESSING', 'COMPLETED', 'FAILED')) not null default 'PROCESSING', "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now());`);
+    this.addSql(`create index "source_status_index" on "source" ("status");`);
+    this.addSql(`create index "source_created_at_index" on "source" ("created_at");`);
+
+    this.addSql(`create table "source_chunk" ("id" bigserial primary key, "source_id" bigint not null, "index" int not null, "content" text not null, "status" text check ("status" in ('WAITING', 'PROCESSING', 'COMPLETED', 'FAILED')) not null default 'WAITING', "embedding" vector(1536) null, "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now());`);
+    this.addSql(`create index source_chunk_embedding_index on source_chunk using hnsw (embedding vector_cosine_ops);`);
+    this.addSql(`create index "source_chunk_created_at_index" on "source_chunk" ("created_at");`);
+    this.addSql(`create index "source_chunk_status_index" on "source_chunk" ("status");`);
+    this.addSql(`alter table "source_chunk" add constraint "source_chunk_source_id_index_unique" unique ("source_id", "index");`);
+
     this.addSql(`create table "user" ("id" bigserial primary key, "email_verified" boolean not null default false, "image" text null, "name" varchar(255) not null, "email" varchar(255) not null, "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now());`);
     this.addSql(`alter table "user" add constraint "user_email_unique" unique ("email");`);
     this.addSql(`create index "user_created_at_index" on "user" ("created_at");`);
@@ -22,6 +32,10 @@ export class Migration20260402144428 extends Migration {
     this.addSql(`create index "notebook_workspace_id_index" on "notebook" ("workspace_id");`);
     this.addSql(`create index "notebook_deleted_at_index" on "notebook" ("deleted_at");`);
     this.addSql(`create index "notebook_created_at_index" on "notebook" ("created_at");`);
+
+    this.addSql(`create table "notebook_source" ("id" bigserial primary key, "notebook_id" bigint not null, "source_id" bigint not null, "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now());`);
+    this.addSql(`create index "notebook_source_created_at_index" on "notebook_source" ("created_at");`);
+    this.addSql(`alter table "notebook_source" add constraint "notebook_source_notebook_id_source_id_unique" unique ("notebook_id", "source_id");`);
 
     this.addSql(`create table "conversation" ("id" bigserial primary key, "title" varchar(255) not null, "created_at" timestamptz not null default now(), "updated_at" timestamptz not null default now(), "deleted_at" timestamptz null, "notebook_id" bigint not null, "workspace_id" bigint not null);`);
     this.addSql(`create index "conversation_workspace_id_index" on "conversation" ("workspace_id");`);
@@ -50,11 +64,16 @@ export class Migration20260402144428 extends Migration {
     this.addSql(`create index "workspace_member_group_member_created_at_index" on "workspace_member_group_member" ("created_at");`);
     this.addSql(`alter table "workspace_member_group_member" add constraint "workspace_member_group_member_group_id_member_id_unique" unique ("group_id", "member_id");`);
 
+    this.addSql(`alter table "source_chunk" add constraint "source_chunk_source_id_foreign" foreign key ("source_id") references "source" ("id") on update cascade on delete cascade;`);
+
     this.addSql(`alter table "session" add constraint "session_user_id_foreign" foreign key ("user_id") references "user" ("id") on delete cascade;`);
 
     this.addSql(`alter table "account" add constraint "account_user_id_foreign" foreign key ("user_id") references "user" ("id") on delete cascade;`);
 
     this.addSql(`alter table "notebook" add constraint "notebook_workspace_id_foreign" foreign key ("workspace_id") references "workspace" ("id") on update cascade on delete cascade;`);
+
+    this.addSql(`alter table "notebook_source" add constraint "notebook_source_notebook_id_foreign" foreign key ("notebook_id") references "notebook" ("id") on update cascade on delete cascade;`);
+    this.addSql(`alter table "notebook_source" add constraint "notebook_source_source_id_foreign" foreign key ("source_id") references "source" ("id") on update cascade on delete cascade;`);
 
     this.addSql(`alter table "conversation" add constraint "conversation_notebook_id_foreign" foreign key ("notebook_id") references "notebook" ("id") on update cascade on delete cascade;`);
     this.addSql(`alter table "conversation" add constraint "conversation_workspace_id_foreign" foreign key ("workspace_id") references "workspace" ("id") on update cascade on delete cascade;`);
@@ -70,6 +89,10 @@ export class Migration20260402144428 extends Migration {
   }
 
   override async down(): Promise<void> {
+    this.addSql(`alter table "source_chunk" drop constraint "source_chunk_source_id_foreign";`);
+
+    this.addSql(`alter table "notebook_source" drop constraint "notebook_source_source_id_foreign";`);
+
     this.addSql(`alter table "session" drop constraint "session_user_id_foreign";`);
 
     this.addSql(`alter table "account" drop constraint "account_user_id_foreign";`);
@@ -86,11 +109,17 @@ export class Migration20260402144428 extends Migration {
 
     this.addSql(`alter table "workspace_member_group" drop constraint "workspace_member_group_workspace_id_foreign";`);
 
+    this.addSql(`alter table "notebook_source" drop constraint "notebook_source_notebook_id_foreign";`);
+
     this.addSql(`alter table "conversation" drop constraint "conversation_notebook_id_foreign";`);
 
     this.addSql(`alter table "workspace_member_group_member" drop constraint "workspace_member_group_member_member_id_foreign";`);
 
     this.addSql(`alter table "workspace_member_group_member" drop constraint "workspace_member_group_member_group_id_foreign";`);
+
+    this.addSql(`drop table if exists "source" cascade;`);
+
+    this.addSql(`drop table if exists "source_chunk" cascade;`);
 
     this.addSql(`drop table if exists "user" cascade;`);
 
@@ -103,6 +132,8 @@ export class Migration20260402144428 extends Migration {
     this.addSql(`drop table if exists "workspace" cascade;`);
 
     this.addSql(`drop table if exists "notebook" cascade;`);
+
+    this.addSql(`drop table if exists "notebook_source" cascade;`);
 
     this.addSql(`drop table if exists "conversation" cascade;`);
 

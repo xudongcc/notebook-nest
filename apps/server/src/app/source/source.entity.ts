@@ -37,6 +37,10 @@ export class Source {
 
   @Field(() => String, { nullable: true })
   @Property({ type: t.text, nullable: true })
+  title?: string;
+
+  @Field(() => String, { nullable: true })
+  @Property({ type: t.text, nullable: true })
   content?: string;
 
   @Field(() => SourceStatus)

@@ -42,6 +42,7 @@ type Documents = {
   "\n  mutation deleteWorkspaceFromSettingsRoute {\n    deleteWorkspace {\n      id\n    }\n  }\n": typeof types.DeleteWorkspaceFromSettingsRouteDocument;
   "\n  query getConversationsForChatPanel($notebookId: ID!) {\n    notebook(id: $notebookId) {\n      id\n      conversations(first: 50) {\n        edges {\n          node {\n            id\n            title\n          }\n        }\n      }\n    }\n  }\n": typeof types.GetConversationsForChatPanelDocument;
   "\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n": typeof types.CreateConversationForChatPanelDocument;
+  "\n  query getNotebookSources($notebookId: ID!) {\n    notebook(id: $notebookId) {\n      id\n      sources(first: 100) {\n        edges {\n          node {\n            id\n            url\n            type\n            status\n          }\n        }\n      }\n    }\n  }\n": typeof types.GetNotebookSourcesDocument;
   "\n  query getNotebook($id: ID!) {\n    notebook(id: $id) {\n      id\n      title\n      description\n    }\n  }\n": typeof types.GetNotebookDocument;
   "\n  mutation createWorkspaceFromCreateWorkspaceForm(\n    $input: CreateWorkspaceInput!\n  ) {\n    createWorkspace(input: $input) {\n      id\n    }\n  }\n": typeof types.CreateWorkspaceFromCreateWorkspaceFormDocument;
   "\n  mutation createWorkspaceFromCreateWorkspaceRoute(\n    $input: CreateWorkspaceInput!\n  ) {\n    createWorkspace(input: $input) {\n      id\n    }\n  }\n": typeof types.CreateWorkspaceFromCreateWorkspaceRouteDocument;
@@ -107,6 +108,8 @@ const documents: Documents = {
     types.GetConversationsForChatPanelDocument,
   "\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n":
     types.CreateConversationForChatPanelDocument,
+  "\n  query getNotebookSources($notebookId: ID!) {\n    notebook(id: $notebookId) {\n      id\n      sources(first: 100) {\n        edges {\n          node {\n            id\n            url\n            type\n            status\n          }\n        }\n      }\n    }\n  }\n":
+    types.GetNotebookSourcesDocument,
   "\n  query getNotebook($id: ID!) {\n    notebook(id: $id) {\n      id\n      title\n      description\n    }\n  }\n":
     types.GetNotebookDocument,
   "\n  mutation createWorkspaceFromCreateWorkspaceForm(\n    $input: CreateWorkspaceInput!\n  ) {\n    createWorkspace(input: $input) {\n      id\n    }\n  }\n":
@@ -305,6 +308,12 @@ export function graphql(
 export function graphql(
   source: "\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n",
 ): (typeof documents)["\n  mutation createConversationForChatPanel($input: CreateConversationInput!) {\n    createConversation(input: $input) {\n      id\n      title\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(
+  source: "\n  query getNotebookSources($notebookId: ID!) {\n    notebook(id: $notebookId) {\n      id\n      sources(first: 100) {\n        edges {\n          node {\n            id\n            url\n            type\n            status\n          }\n        }\n      }\n    }\n  }\n",
+): (typeof documents)["\n  query getNotebookSources($notebookId: ID!) {\n    notebook(id: $notebookId) {\n      id\n      sources(first: 100) {\n        edges {\n          node {\n            id\n            url\n            type\n            status\n          }\n        }\n      }\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

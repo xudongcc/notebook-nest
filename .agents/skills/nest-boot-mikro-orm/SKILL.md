@@ -21,3 +21,4 @@ description: Best practices for using `@nest-boot/mikro-orm` EntityService to si
 - [Entity 实体字段抽象守则](references/entity.md) - 详解在 MikroORM 的层级下如何处理具备有限集业务意图字段（比如 `status`, `type`），强硬约束并切断松散字符串映射。
 - [MikroORM 迁移 (Migration) 命令指南](references/migration.md) - 详解基于 `pnpm mikro-orm migration:*` 构建的体系里该如何规范使用差异比对、创建迁移记录和正确安全的执行 `up/down` 回滚。
 - [MikroORM 向量数据 (pgvector) 操作规范](references/vector.md) - 详解针对 AI 的大模型存储场景，应当如何安全声明指定维度宽带的向量属性，并利用底层方言定制创建带有运算符指向的 HNSW 索引。
+- [关联处理最佳实践：多对多与关系表管理](references/service-many-to-many.md) - 使用 `IdOrEntity`、`em.upsert` 和 `em.nativeDelete` 实现高性能、强容错的声明式多对多关联维护手段。

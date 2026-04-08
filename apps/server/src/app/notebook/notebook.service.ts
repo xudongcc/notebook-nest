@@ -1,7 +1,10 @@
 import { EntityManager } from '@mikro-orm/postgresql';
-import { EntityService } from '@nest-boot/mikro-orm';
+import { EntityService, IdOrEntity } from '@nest-boot/mikro-orm';
 import { Injectable } from '@nestjs/common';
+import { Sonyflake } from 'sonyflake-js';
 
+import { NotebookSource } from '@/app/notebook-source/notebook-source.entity';
+import { Source } from '@/app/source/source.entity';
 import { Workspace } from '@/app/workspace/workspace.entity';
 
 import { CreateNotebookInput } from './inputs/create-notebook.input';
@@ -26,5 +29,53 @@ export class NotebookService extends EntityService<Notebook> {
     await this.em.persist(notebook).flush();
 
     return notebook;
+  }
+
+  /**
+   * 将 Source 绑定到指定 Notebook。
+   */
+  async addSource(
+    notebookIdOrEntity: IdOrEntity<Notebook>,
+    sourceIdOrEntity: IdOrEntity<Source>,
+  ): Promise<Source> {
+    const [notebook, source] = await Promise.all([
+      this.findOneOrFail(notebookIdOrEntity),
+      this.em.findOneOrFail(Source, sourceIdOrEntity),
+    ]);
+
+    await this.em.upsert(
+      NotebookSource,
+      {
+        id: Sonyflake.next().toString(),
+        notebook,
+        source,
+      },
+      {
+        onConflictAction: 'ignore',
+        onConflictFields: ['notebook', 'source'],
+      },
+    );
+
+    return source;
+  }
+
+  /**
+   * 从 Notebook 中移除 Source 关联。
+   */
+  async removeSource(
+    notebookIdOrEntity: IdOrEntity<Notebook>,
+    sourceIdOrEntity: IdOrEntity<Source>,
+  ): Promise<Source> {
+    const [notebook, source] = await Promise.all([
+      this.findOneOrFail(notebookIdOrEntity),
+      this.em.findOneOrFail(Source, sourceIdOrEntity),
+    ]);
+
+    await this.em.nativeDelete(NotebookSource, {
+      notebook,
+      source,
+    });
+
+    return source;
   }
 }

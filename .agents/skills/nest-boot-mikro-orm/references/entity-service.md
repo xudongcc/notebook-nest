@@ -63,6 +63,38 @@ const chunk = await this.sourceChunkService.create({
 除非业务范畴涉及之下情况的边缘场景，否则请再三审视是否真的有自定义挂载查询的必要：
 1. **需牵引横跨多个域表的强一致性分布式锁事物** (比如运用上了严格排查隔离度序列化的更新流处理)。
 2. **极度特异化的图谱和分组求总逻辑** (Aggregations and grouped statements)，单纯依靠通用 `findAll` 已经完全无法轻松解析组装出结构。
-3. **牵连到了极为复杂的重度外部业务侧** 比如在写库期间要伴随发出远程外部 API 网络信号且要求即时失效某些周边缓存机制的处理。
+3. **关联关系的定制处理** 比如多对多关系的维护、中间表的写库封装等。
+4. **牵连到了极为复杂的重度外部业务侧** 比如在写库期间要伴随发出远程外部 API 网络信号且要求即时失效某些周边缓存机制的处理。
+
+### 自定义方法的参数规范：全面使用 `IdOrEntity<T>`
+
+当你确认必须编写自定义的 Service 方法时，请**务必将接受实体的参数声明为 `IdOrEntity<T>`**，而非单一的 `T`（全量实体对象）或 `string`/`number`（仅 ID）。
+
+**这是由于所有继承至 `EntityService` 的底层方法（`findOneOrFail`、`update` 等），天生完美兼容 `IdOrEntity<T>` 的联合类型体。**
+
+#### 优势：
+- 高度扩展性：让上层客户端（如 Resolver/Controller/其它 Agent）不用纠结于传递进来的是一个刚提取完毕的完整实体，还是仅仅是一个外键 ID 字符串。
+- 零开销加载：你可以在方法内部统一使用 `this.findOneOrFail(idOrEntity)` 或 `this.em.findOneOrFail(Entity, idOrEntity)` 揽收对象；若传入的本身就是实体缓冲池记录的完整对象，MikroORM 的 Identity Map 机制会直接将其作为脱水载体返还，**绝对不会由此多产生一次无意义的 SQL SELECT 扫描。**
+
+#### 范例：
+```typescript
+import { EntityService, IdOrEntity } from '@nest-boot/mikro-orm';
+
+@Injectable()
+export class NotebookService extends EntityService<Notebook> {
+  // 规范写法：参数兼容 ID 亦或者是 对象
+  async doComplexAction(
+    notebookIdOrEntity: IdOrEntity<Notebook>,
+    sourceIdOrEntity: IdOrEntity<Source>
+  ): Promise<void> {
+    const [notebook, source] = await Promise.all([
+      this.findOneOrFail(notebookIdOrEntity),
+      this.em.findOneOrFail(Source, sourceIdOrEntity),
+    ]);
+    
+    // ... 执行强业务逻辑
+  }
+}
+```
 
 最后重申，永远在企图亲手制造某个特定基础逻辑前先行查阅 `EntityService` 原生能够带来哪些福利供给。

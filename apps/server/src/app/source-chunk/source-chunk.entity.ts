@@ -7,7 +7,6 @@ import {
   Opt,
   PrimaryKey,
   Property,
-  raw,
   t,
   Unique,
 } from '@mikro-orm/postgresql';
@@ -25,11 +24,7 @@ import { SourceChunkStatus } from './enums/source-chunk-status.enum';
 @Index({
   properties: ['embedding'],
   expression: (table, columns, indexName) =>
-    raw(`create index ?? on ?? using hnsw (?? vector_cosine_ops)`, [
-      indexName,
-      table,
-      columns.embedding,
-    ]),
+    `create index ${indexName} on ${table.name} using hnsw (${columns.embedding} vector_cosine_ops)`,
 })
 export class SourceChunk {
   @PrimaryKey({

@@ -448,6 +448,7 @@ export type Source = {
   id: Scalars["ID"]["output"];
   notebooks: NotebookConnection;
   status: SourceStatus;
+  title?: Maybe<Scalars["String"]["output"]>;
   type: SourceType;
   updatedAt: Scalars["DateTime"]["output"];
   url?: Maybe<Scalars["String"]["output"]>;
@@ -1244,6 +1245,31 @@ export type CreateConversationForChatPanelMutation = {
     __typename?: "Conversation";
     id: string;
     title: string;
+  };
+};
+
+export type GetNotebookSourcesQueryVariables = Exact<{
+  notebookId: Scalars["ID"]["input"];
+}>;
+
+export type GetNotebookSourcesQuery = {
+  __typename?: "Query";
+  notebook: {
+    __typename?: "Notebook";
+    id: string;
+    sources: {
+      __typename?: "SourceConnection";
+      edges: Array<{
+        __typename?: "SourceEdge";
+        node: {
+          __typename?: "Source";
+          id: string;
+          url?: string | null;
+          type: SourceType;
+          status: SourceStatus;
+        };
+      }>;
+    };
   };
 };
 
@@ -3749,6 +3775,107 @@ export const CreateConversationForChatPanelDocument = {
 } as unknown as DocumentNode<
   CreateConversationForChatPanelMutation,
   CreateConversationForChatPanelMutationVariables
+>;
+export const GetNotebookSourcesDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "query",
+      name: { kind: "Name", value: "getNotebookSources" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "notebookId" },
+          },
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "notebook" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "id" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "notebookId" },
+                },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                { kind: "Field", name: { kind: "Name", value: "id" } },
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "sources" },
+                  arguments: [
+                    {
+                      kind: "Argument",
+                      name: { kind: "Name", value: "first" },
+                      value: { kind: "IntValue", value: "100" },
+                    },
+                  ],
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "edges" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "node" },
+                              selectionSet: {
+                                kind: "SelectionSet",
+                                selections: [
+                                  {
+                                    kind: "Field",
+                                    name: { kind: "Name", value: "id" },
+                                  },
+                                  {
+                                    kind: "Field",
+                                    name: { kind: "Name", value: "url" },
+                                  },
+                                  {
+                                    kind: "Field",
+                                    name: { kind: "Name", value: "type" },
+                                  },
+                                  {
+                                    kind: "Field",
+                                    name: { kind: "Name", value: "status" },
+                                  },
+                                ],
+                              },
+                            },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<
+  GetNotebookSourcesQuery,
+  GetNotebookSourcesQueryVariables
 >;
 export const GetNotebookDocument = {
   kind: "Document",

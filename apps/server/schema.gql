@@ -425,6 +425,7 @@ type Source {
     query: String
   ): NotebookConnection!
   status: SourceStatus!
+  title: String
   type: SourceType!
   updatedAt: DateTime!
   url: String
