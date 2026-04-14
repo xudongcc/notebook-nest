@@ -346,9 +346,6 @@ importers:
       '@nest-boot/auth':
         specifier: ^7.9.2
         version: 7.9.2(8a426e2ec4bbc2cb7393e1230353217e)
-      '@nest-boot/auth-rls':
-        specifier: ^7.3.1
-        version: 7.3.1(443cd9f3f18d3ca1ee9d1d4c494f3b46)
       '@nest-boot/bullmq':
         specifier: ^7.0.3
         version: 7.0.3(@nest-boot/request-context@7.4.2(@nest-boot/middleware@7.2.2(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(express@5.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/bullmq@11.0.4(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(bullmq@5.73.0))(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(bullmq@5.73.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -367,9 +364,6 @@ importers:
       '@nest-boot/mikro-orm':
         specifier: ^7.3.1
         version: 7.3.1(@mikro-orm/core@6.6.3)(@mikro-orm/nestjs@6.1.1(@mikro-orm/core@6.6.3)(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11))(@mikro-orm/reflection@6.6.3(@mikro-orm/core@6.6.3))(@nest-boot/request-context@7.4.2(@nest-boot/middleware@7.2.2(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(express@5.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nest-boot/mikro-orm-request-transaction':
-        specifier: ^7.1.4
-        version: 7.1.4(8d912d8dad1a85f8552ab8ab9cdc37be)
       '@nest-boot/request-context':
         specifier: ^7.4.2
         version: 7.4.2(@nest-boot/middleware@7.2.2(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(express@5.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -2766,21 +2760,6 @@ packages:
   '@neon-rs/load@0.0.4':
     resolution: {integrity: sha512-kTPhdZyTQxB+2wpiRcFWrDcejc4JI6tkPuS7UZCG4l6Zvc5kU/gGQ/ozvHTh1XR5tS+UlfAfGuPajjzQjCiHCw==}
 
-  '@nest-boot/auth-rls@7.3.1':
-    resolution: {integrity: sha512-UF042UkmSmq3cP28YSTX267+jC6dFWoto/RWoq0QoRoGkVlzKfqMdlGO3gNCc1OsoD4LoaVFBF3slKN4wbTArQ==}
-    peerDependencies:
-      '@mikro-orm/core': ^6.0.0
-      '@mikro-orm/postgresql': ^6.0.0
-      '@nest-boot/auth': ^7.0.0
-      '@nest-boot/middleware': ^7.0.0
-      '@nest-boot/mikro-orm-request-transaction': ^7.0.0
-      '@nest-boot/request-context': ^7.0.0
-      '@nestjs/common': ^11.0.0
-      '@nestjs/core': ^11.0.0
-      express: ^5.0.0
-      reflect-metadata: ^0.2.2
-      rxjs: ^7.0.0
-
   '@nest-boot/auth@7.9.2':
     resolution: {integrity: sha512-kkg94sXGwzpxQsdTBvq2LMUcqIynlb5tl2iyIBLCQ7FANay9bc0ilaelRnF3X5DJGzYAAGbFN4EkWWGq/qJ0wg==}
     peerDependencies:
@@ -2870,19 +2849,6 @@ packages:
   '@nest-boot/middleware@7.2.2':
     resolution: {integrity: sha512-0DnTSVnWpvzT/X5HvEAJ0SHym7EaoFdELZBIMNLXYlM9T6qfAyPU9+PUc3Je4hh6t7Zbsd5P2RYr51fYEfImQQ==}
     peerDependencies:
-      '@nestjs/common': ^11.0.0
-      '@nestjs/core': ^11.0.0
-      reflect-metadata: ^0.2.2
-      rxjs: ^7.0.0
-
-  '@nest-boot/mikro-orm-request-transaction@7.1.4':
-    resolution: {integrity: sha512-xB01Oci8ujPY2n6ELYkE/dGt1EzAmjpGK1uw40z/lPfWj8wUBd+tlrxdh1Qvg3u0Wvy/t1UBp/Em0GYaoRfkow==}
-    peerDependencies:
-      '@mikro-orm/core': ^6.0.0
-      '@mikro-orm/nestjs': ^6.0.0
-      '@mikro-orm/reflection': ^6.0.0
-      '@nest-boot/middleware': ^7.0.0
-      '@nest-boot/request-context': ^7.0.0
       '@nestjs/common': ^11.0.0
       '@nestjs/core': ^11.0.0
       reflect-metadata: ^0.2.2
@@ -14538,20 +14504,6 @@ snapshots:
   '@neon-rs/load@0.0.4':
     optional: true
 
-  '@nest-boot/auth-rls@7.3.1(443cd9f3f18d3ca1ee9d1d4c494f3b46)':
-    dependencies:
-      '@mikro-orm/core': 6.6.3
-      '@mikro-orm/postgresql': 6.6.3(@mikro-orm/core@6.6.3)(libsql@0.5.29)
-      '@nest-boot/auth': 7.9.2(8a426e2ec4bbc2cb7393e1230353217e)
-      '@nest-boot/middleware': 7.2.2(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nest-boot/mikro-orm-request-transaction': 7.1.4(8d912d8dad1a85f8552ab8ab9cdc37be)
-      '@nest-boot/request-context': 7.4.2(@nest-boot/middleware@7.2.2(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(express@5.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/common': 11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/core': 11.1.11(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      express: 5.2.1
-      reflect-metadata: 0.2.2
-      rxjs: 7.8.2
-
   '@nest-boot/auth@7.9.2(8a426e2ec4bbc2cb7393e1230353217e)':
     dependencies:
       '@mikro-orm/core': 6.6.3
@@ -14644,18 +14596,6 @@ snapshots:
 
   '@nest-boot/middleware@7.2.2(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2)':
     dependencies:
-      '@nestjs/common': 11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/core': 11.1.11(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      reflect-metadata: 0.2.2
-      rxjs: 7.8.2
-
-  '@nest-boot/mikro-orm-request-transaction@7.1.4(8d912d8dad1a85f8552ab8ab9cdc37be)':
-    dependencies:
-      '@mikro-orm/core': 6.6.3
-      '@mikro-orm/nestjs': 6.1.1(@mikro-orm/core@6.6.3)(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)
-      '@mikro-orm/reflection': 6.6.3(@mikro-orm/core@6.6.3)
-      '@nest-boot/middleware': 7.2.2(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nest-boot/request-context': 7.4.2(@nest-boot/middleware@7.2.2(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.11)(express@5.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/common': 11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/core': 11.1.11(@nestjs/common@11.1.11(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.11)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       reflect-metadata: 0.2.2
@@ -16729,12 +16669,12 @@ snapshots:
 
   '@tanstack/router-plugin@1.146.3(@tanstack/react-router@1.146.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(vite@7.3.1(@types/node@25.0.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.8.2))(webpack@5.103.0(@swc/core@1.15.8)(esbuild@0.27.5))':
     dependencies:
-      '@babel/core': 7.28.5
-      '@babel/plugin-syntax-jsx': 7.27.1(@babel/core@7.28.5)
-      '@babel/plugin-syntax-typescript': 7.27.1(@babel/core@7.28.5)
-      '@babel/template': 7.27.2
-      '@babel/traverse': 7.28.5
-      '@babel/types': 7.28.5
+      '@babel/core': 7.29.0
+      '@babel/plugin-syntax-jsx': 7.27.1(@babel/core@7.29.0)
+      '@babel/plugin-syntax-typescript': 7.28.6(@babel/core@7.29.0)
+      '@babel/template': 7.28.6
+      '@babel/traverse': 7.29.0
+      '@babel/types': 7.29.0
       '@tanstack/router-core': 1.146.2
       '@tanstack/router-generator': 1.146.2
       '@tanstack/router-utils': 1.143.11
@@ -16808,8 +16748,8 @@ snapshots:
   '@tanstack/start-plugin-core@1.146.3(@tanstack/react-router@1.146.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(vite@7.3.1(@types/node@25.0.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.8.2))(webpack@5.103.0(@swc/core@1.15.8)(esbuild@0.27.5))':
     dependencies:
       '@babel/code-frame': 7.27.1
-      '@babel/core': 7.28.5
-      '@babel/types': 7.28.5
+      '@babel/core': 7.29.0
+      '@babel/types': 7.29.0
       '@rolldown/pluginutils': 1.0.0-beta.40
       '@tanstack/router-core': 1.146.2
       '@tanstack/router-generator': 1.146.2
@@ -16821,9 +16761,9 @@ snapshots:
       cheerio: 1.1.2
       exsolve: 1.0.8
       pathe: 2.0.3
-      srvx: 0.10.0
+      srvx: 0.10.1
       tinyglobby: 0.2.15
-      ufo: 1.6.2
+      ufo: 1.6.3
       vite: 7.3.1(@types/node@25.0.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.8.2)
       vitefu: 1.1.1(vite@7.3.1(@types/node@25.0.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.8.2))
       xmlbuilder2: 4.0.3
@@ -24265,11 +24205,11 @@ snapshots:
 
   vite@7.3.1(@types/node@25.0.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.8.2):
     dependencies:
-      esbuild: 0.27.2
+      esbuild: 0.27.5
       fdir: 6.5.0(picomatch@4.0.3)
       picomatch: 4.0.3
       postcss: 8.5.6
-      rollup: 4.55.1
+      rollup: 4.60.1
       tinyglobby: 0.2.15
     optionalDependencies:
       '@types/node': 25.0.3
